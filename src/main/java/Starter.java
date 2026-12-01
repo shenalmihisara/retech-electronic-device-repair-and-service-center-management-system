@@ -10,6 +10,6 @@ public class Starter extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         SceanManager.setStage(stage);
-        SceanManager.switchPage("/view/customer/Customer_Management_page.fxml");
+        SceanManager.switchPage("/view/repair/repair_management_page.fxml");
     }
 }
