@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<?import javafx.scene.layout.StackPane?>
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../../view/css/repairHistory.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repair.RepairHistoryPage">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <left>
+        <VBox minWidth="220.0" prefWidth="245.0" spacing="25.0" styleClass="sidebar">
+
+            <padding>
+                <Insets bottom="20" left="18" right="18" top="28" />
+            </padding>
+
+            <!-- LOGO -->
+
+            <VBox spacing="5.0">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                    <StackPane prefHeight="42.0" prefWidth="42.0" styleClass="logo-box">
+                        <Label styleClass="logo-text" text="R" />
+                    </StackPane>
+
+                    <VBox spacing="2.0">
+                        <Label styleClass="brand-name" text="ReTech" />
+                        <Label styleClass="brand-subtitle" text="SERVICE MANAGEMENT" />
+                    </VBox>
+
+                </HBox>
+            </VBox>
+
+            <!-- MAIN MENU -->
+
+            <VBox spacing="8.0">
+
+                <Label styleClass="menu-heading" text="MAIN MENU" />
+
+                <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button" text="▦   Dashboard" />
+
+                <Button fx:id="btnRepairs" maxWidth="Infinity" onAction="#btnRepairOnAction" styleClass="nav-button-active" text="▣   Repairs" />
+
+                <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="+   Devices" />
+
+                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnCustomerOnAction" styleClass="nav-button" text="♙   Customers" />
+
+                <Button fx:id="btnSpearParts" maxWidth="Infinity" onAction="#btnSpearPartsOnAction" styleClass="nav-button" text="♟   Spear Parts" />
+
+                <Button fx:id="btnPayment" maxWidth="Infinity" onAction="#btnPaymentOnAction" styleClass="nav-button" text="💲   Payment" />
+
+            </VBox>
+
+            <!-- MANAGEMENT -->
+
+            <VBox spacing="8.0">
+
+                <Label styleClass="menu-heading" text="MANAGEMENT" />
+
+                <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#btnHistoryOnAction" styleClass="nav-button" text="⌛︎History" />
+
+                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="📝   Reports" />
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- LOGOUT -->
+
+            <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#btnLogoutOnAction" styleClass="logout-button" text="⇥   Logout" />
+
+            <VBox spacing="4.0" styleClass="sidebar-footer">
+
+                <Label styleClass="footer-title" text="ReTech Management System" />
+
+                <Label styleClass="footer-subtitle" text="Version 1.0.0" />
+
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <center>
+
+        <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" pannable="true" styleClass="content-scroll">
+
+            <content>
+
+                <VBox spacing="24.0" styleClass="content-area">
+
+                    <padding>
+                        <Insets bottom="30" left="30" right="30" top="25" />
+                    </padding>
+
+                    <!-- TOP BAR -->
+
+                    <HBox alignment="CENTER_LEFT" spacing="15.0">
+
+                        <VBox spacing="5.0">
+                            <Label styleClass="page-title" text="Repair History" />
+
+                            <Label styleClass="page-subtitle" text="Track completed repairs, service records and customer invoices." />
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <TextField fx:id="txtTopSearch" prefWidth="190.0" promptText="Search history..." styleClass="search-field" />
+
+                        <Button fx:id="btnNotification" styleClass="icon-button" text="♧" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="profile-box">
+
+                            <Circle radius="19.0" styleClass="profile-avatar" />
+
+                            <VBox spacing="3.0">
+                                <Label styleClass="profile-name" text="Admin" />
+
+                                <Label styleClass="profile-role" text="Administrator" />
+                            </VBox>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- PAGE HEADING -->
+
+                    <VBox spacing="5.0">
+                        <Label styleClass="section-title" text="Repair Records" />
+
+                        <Label styleClass="page-subtitle" text="View and manage all previous repair activities and invoices." />
+                    </VBox>
+
+                    <!-- ================= SUMMARY CARDS ================= -->
+
+                    <HBox spacing="16.0">
+
+                        <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                            <Label styleClass="stat-title" text="TOTAL REPAIRS" />
+
+                            <Label fx:id="lblTotalRepairs" styleClass="stat-number" text="0" />
+
+                            <Label styleClass="stat-description" text="All recorded repair jobs" />
+
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                            <Label styleClass="stat-title" text="COMPLETED REPAIRS" />
+
+                            <Label fx:id="lblCompletedRepairs" styleClass="completed-number" text="0" />
+
+                            <Label styleClass="stat-description" text="Successfully completed jobs" />
+
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                            <Label styleClass="stat-title" text="PENDING REPAIRS" />
+
+                            <Label fx:id="lblPendingRepairs" styleClass="pending-number" text="0" />
+
+                            <Label styleClass="stat-description" text="Repairs still in progress" />
+
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                            <Label styleClass="stat-title" text="TOTAL REVENUE" />
+
+                            <Label fx:id="lblTotalRevenue" styleClass="revenue-number" text="LKR 0.00" />
+
+                            <Label styleClass="stat-description" text="Revenue from saved invoices" />
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- ================= FILTER SECTION ================= -->
+
+                    <VBox spacing="18.0" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Search &amp; Filter Records" />
+
+                                <Label styleClass="page-subtitle" text="Find repair records using keywords, dates and repair status." />
+                            </VBox>
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label styleClass="section-tag" text="RECORD FILTERS" />
+
+                        </HBox>
+
+                        <!-- SEARCH -->
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                            <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="field-label" text="Search Repair" />
+
+                                <TextField fx:id="txtSearch" promptText="Search by repair ID, customer or device..." styleClass="input-field" />
+                            </VBox>
+
+                            <VBox prefWidth="180.0" spacing="7.0">
+
+                                <Label styleClass="field-label" text="Repair Status" />
+
+                                <ComboBox fx:id="cmbStatus" maxWidth="Infinity" promptText="All Statuses" styleClass="input-field" />
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- DATE FILTERS -->
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                            <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="field-label" text="From Date" />
+
+                                <DatePicker fx:id="dpFromDate" maxWidth="Infinity" promptText="Start date" styleClass="date-picker" />
+                            </VBox>
+
+                            <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="field-label" text="To Date" />
+
+                                <DatePicker fx:id="dpToDate" maxWidth="Infinity" promptText="End date" styleClass="date-picker" />
+                            </VBox>
+
+                            <VBox spacing="7.0">
+
+                                <Label styleClass="field-label" text=" " />
+
+                                <HBox spacing="8.0">
+
+                                    <Button fx:id="btnSearch" onAction="#btnSearchOnAction" styleClass="primary-button" text="Search" />
+
+                                    <Button fx:id="btnReset" onAction="#btnResetOnAction" styleClass="clear-button" text="Reset" />
+
+                                </HBox>
+                            </VBox>
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- ================= REPAIR HISTORY TABLE ================= -->
+
+                    <VBox spacing="18.0" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Repair History Records" />
+
+                                <Label styleClass="page-subtitle" text="Complete list of previous and current repair records." />
+                            </VBox>
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label fx:id="lblRecordCount" styleClass="record-count" text="0 Records" />
+
+                        </HBox>
+
+                        <TableView fx:id="tblRepairHistory" minHeight="260.0" prefHeight="390.0" styleClass="history-table">
+
+                            <columns>
+
+                                <TableColumn fx:id="colRepairId" prefWidth="105.0" text="Repair ID" />
+
+                                <TableColumn fx:id="colDevice" prefWidth="145.0" text="Device" />
+
+                                <TableColumn fx:id="colCustomer" prefWidth="155.0" text="Customer" />
+
+                                <TableColumn fx:id="colReceivedDate" prefWidth="125.0" text="Received Date" />
+
+                                <TableColumn fx:id="colCompletedDate" prefWidth="135.0" text="Completed Date" />
+
+                                <TableColumn fx:id="colFinalStatus" prefWidth="125.0" text="Final Status" />
+
+                                <TableColumn fx:id="colInvoiceTotal" prefWidth="155.0" text="Invoice Total (LKR)" />
+
+                            </columns>
+
+                            <placeholder>
+                                <Label styleClass="empty-table-label" text="No repair history records found." />
+                            </placeholder>
+
+                        </TableView>
+
+                        <!-- TABLE FOOTER -->
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                            <Label styleClass="table-footer-text" text="Showing repair history records" />
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Button fx:id="btnRefresh" onAction="#btnRefreshOnAction" styleClass="secondary-button" text="↻  Refresh" />
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- ================= SELECTED REPAIR ACTIONS ================= -->
+
+                    <VBox spacing="18.0" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Selected Repair" />
+
+                                <Label styleClass="page-subtitle" text="Select a record from the table to view its details and related documents." />
+                            </VBox>
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label fx:id="lblSelectedRepair" styleClass="selected-tag" text="No repair selected" />
+
+                        </HBox>
+
+                        <!-- SELECTED REPAIR DETAILS -->
+
+                        <HBox spacing="15.0">
+
+                            <VBox spacing="6.0" styleClass="detail-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="detail-label" text="Repair ID" />
+
+                                <Label fx:id="lblSelectedRepairId" styleClass="detail-value" text="—" />
+
+                            </VBox>
+
+                            <VBox spacing="6.0" styleClass="detail-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="detail-label" text="Customer" />
+
+                                <Label fx:id="lblSelectedCustomer" styleClass="detail-value" text="—" />
+
+                            </VBox>
+
+                            <VBox spacing="6.0" styleClass="detail-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="detail-label" text="Device" />
+
+                                <Label fx:id="lblSelectedDevice" styleClass="detail-value" text="—" />
+
+                            </VBox>
+
+                            <VBox spacing="6.0" styleClass="detail-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="detail-label" text="Invoice Total" />
+
+                                <Label fx:id="lblSelectedTotal" styleClass="detail-value" text="LKR 0.00" />
+
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- ACTION BUTTONS -->
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                            <Button fx:id="btnViewDetails" onAction="#btnViewDetailsOnAction" styleClass="primary-button" text="▤  View Repair Details" />
+
+                            <Button fx:id="btnViewParts" onAction="#btnViewPartsOnAction" styleClass="secondary-button" text="⚙  View Allocated Parts" />
+
+                            <Button fx:id="btnViewInvoice" onAction="#btnViewInvoiceOnAction" styleClass="secondary-button" text="▧  View Saved Invoice" />
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- FOOTER -->
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="footer-subtitle" text="ReTech Repair Management System" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Label styleClass="footer-subtitle" text="Repair History" />
+                    </HBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
