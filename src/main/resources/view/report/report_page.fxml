@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<?import javafx.scene.layout.StackPane?>
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="700.0" prefWidth="1200.0" styleClass="root" stylesheets="@../../view/css/reports.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.report.ReportPageController">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <left>
+        <VBox minWidth="220.0" prefWidth="245.0" spacing="25.0" styleClass="sidebar">
+
+            <padding>
+                <Insets bottom="20" left="18" right="18" top="28" />
+            </padding>
+
+            <!-- LOGO -->
+
+            <VBox spacing="5.0">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                    <StackPane prefHeight="42.0" prefWidth="42.0" styleClass="logo-box">
+                        <Label styleClass="logo-text" text="R" />
+                    </StackPane>
+
+                    <VBox spacing="2.0">
+                        <Label styleClass="brand-name" text="ReTech" />
+                        <Label styleClass="brand-subtitle" text="SERVICE MANAGEMENT" />
+                    </VBox>
+
+                </HBox>
+            </VBox>
+
+            <!-- MAIN MENU -->
+
+            <VBox spacing="8.0">
+
+                <Label styleClass="menu-heading" text="MAIN MENU" />
+
+                <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button" text="▦   Dashboard" />
+
+                <Button fx:id="btnRepairs" maxWidth="Infinity" onAction="#btnRepairOnAction" styleClass="nav-button-active" text="▣   Repairs" />
+
+                <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="+   Devices" />
+
+                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnCustomerOnAction" styleClass="nav-button" text="♙   Customers" />
+
+                <Button fx:id="btnSpearParts" maxWidth="Infinity" onAction="#btnSpearPartsOnAction" styleClass="nav-button" text="♟   Spear Parts" />
+
+                <Button fx:id="btnPayment" maxWidth="Infinity" onAction="#btnPaymentOnAction" styleClass="nav-button" text="💲   Payment" />
+
+            </VBox>
+
+            <!-- MANAGEMENT -->
+
+            <VBox spacing="8.0">
+
+                <Label styleClass="menu-heading" text="MANAGEMENT" />
+
+                <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#btnHistoryOnAction" styleClass="nav-button" text="⌛︎History" />
+
+                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="📝   Reports" />
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- LOGOUT -->
+
+            <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#btnLogoutOnAction" styleClass="logout-button" text="⇥   Logout" />
+
+            <VBox spacing="4.0" styleClass="sidebar-footer">
+
+                <Label styleClass="footer-title" text="ReTech Management System" />
+
+                <Label styleClass="footer-subtitle" text="Version 1.0.0" />
+
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <center>
+
+        <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" pannable="true" styleClass="content-scroll">
+
+            <content>
+
+                <VBox spacing="24.0" styleClass="content-area">
+
+                    <padding>
+                        <Insets bottom="30" left="30" right="30" top="25" />
+                    </padding>
+
+                    <!-- TOP BAR -->
+
+                    <HBox alignment="CENTER_LEFT" spacing="15.0">
+
+                        <VBox spacing="5.0">
+                            <Label styleClass="page-title" text="Reports &amp; Analytics" />
+
+                            <Label styleClass="page-subtitle" text="Monitor business performance, repair activity and inventory." />
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <TextField fx:id="txtTopSearch" prefWidth="190.0" promptText="Search reports..." styleClass="search-field" />
+
+                        <Button fx:id="btnNotification" styleClass="icon-button" text="♧" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="profile-box">
+
+                            <Circle radius="19.0" styleClass="profile-avatar" />
+
+                            <VBox spacing="3.0">
+                                <Label styleClass="profile-name" text="Admin" />
+
+                                <Label styleClass="profile-role" text="Administrator" />
+                            </VBox>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- PAGE HEADING -->
+
+                    <VBox spacing="5.0">
+                        <Label styleClass="section-title" text="Business Overview" />
+
+                        <Label styleClass="page-subtitle" text="Analyze repair performance, revenue and spare parts availability." />
+                    </VBox>
+
+                    <!-- ================= DATE FILTER ================= -->
+
+                    <VBox spacing="18.0" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Report Period" />
+
+                                <Label styleClass="page-subtitle" text="Choose a date range to generate your business report." />
+                            </VBox>
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label styleClass="section-tag" text="DATE FILTER" />
+
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
+
+                            <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="field-label" text="From Date" />
+
+                                <DatePicker fx:id="dpFromDate" maxWidth="Infinity" promptText="Start date" styleClass="date-picker" />
+
+                            </VBox>
+
+                            <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="field-label" text="To Date" />
+
+                                <DatePicker fx:id="dpToDate" maxWidth="Infinity" promptText="End date" styleClass="date-picker" />
+
+                            </VBox>
+
+                            <VBox spacing="7.0">
+
+                                <Label styleClass="field-label" text=" " />
+
+                                <HBox spacing="8.0">
+
+                                    <Button fx:id="btnGenerateReport" onAction="#btnGenerateReportOnAction" styleClass="primary-button" text="Generate Report" />
+
+                                    <Button fx:id="btnReset" onAction="#btnResetOnAction" styleClass="clear-button" text="Reset" />
+
+                                </HBox>
+
+                            </VBox>
+
+                        </HBox>
+
+                        <Label fx:id="lblReportPeriod" styleClass="filter-description" text="Select a date range to view report results." />
+
+                    </VBox>
+
+                    <!-- ================= REVENUE SUMMARY ================= -->
+
+                    <VBox spacing="16.0">
+
+                        <HBox alignment="CENTER_LEFT">
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Performance Summary" />
+
+                                <Label styleClass="page-subtitle" text="Key business performance indicators for the selected period." />
+                            </VBox>
+                        </HBox>
+
+                        <HBox spacing="16.0">
+
+                            <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="stat-title" text="COMPLETED REPAIRS" />
+
+                                <Label fx:id="lblCompletedRepairs" styleClass="stat-number" text="0" />
+
+                                <Label styleClass="stat-description" text="Successfully completed" />
+
+                            </VBox>
+
+                            <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="stat-title" text="TOTAL REVENUE" />
+
+                                <Label fx:id="lblTotalRevenue" styleClass="revenue-number" text="LKR 0.00" />
+
+                                <Label styleClass="stat-description" text="From saved invoices" />
+
+                            </VBox>
+
+                            <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="stat-title" text="AVERAGE REPAIR VALUE" />
+
+                                <Label fx:id="lblAverageRepairValue" styleClass="stat-number" text="LKR 0.00" />
+
+                                <Label styleClass="stat-description" text="Average invoice per repair" />
+
+                            </VBox>
+
+                            <VBox spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="stat-title" text="LOW STOCK ITEMS" />
+
+                                <Label fx:id="lblLowStockItems" styleClass="warning-number" text="0" />
+
+                                <Label styleClass="stat-description" text="Items requiring attention" />
+
+                            </VBox>
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- ================= REVENUE BREAKDOWN ================= -->
+
+                    <HBox spacing="18.0">
+
+                        <VBox spacing="18.0" styleClass="panel" HBox.hgrow="ALWAYS">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Revenue Breakdown" />
+
+                                <Label styleClass="page-subtitle" text="Financial summary from saved invoices." />
+                            </VBox>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="5.0">
+                                    <Label styleClass="revenue-label" text="Parts Revenue" />
+
+                                    <Label fx:id="lblPartsRevenue" styleClass="revenue-value" text="LKR 0.00" />
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="revenue-tag" text="PARTS" />
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="5.0">
+                                    <Label styleClass="revenue-label" text="Service Charges" />
+
+                                    <Label fx:id="lblServiceRevenue" styleClass="revenue-value" text="LKR 0.00" />
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="service-tag" text="SERVICE" />
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="5.0">
+                                    <Label styleClass="revenue-label" text="Total Revenue" />
+
+                                    <Label fx:id="lblBreakdownTotal" styleClass="total-revenue-value" text="LKR 0.00" />
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="total-tag" text="TOTAL" />
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- REPAIR STATUS CHART -->
+
+                        <VBox minWidth="430.0" prefWidth="590.0" spacing="15.0" styleClass="panel" HBox.hgrow="ALWAYS">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Repair Status Overview" />
+
+                                <Label styleClass="page-subtitle" text="Number of repairs grouped by their current status." />
+                            </VBox>
+
+                            <BarChart fx:id="chartRepairStatus" animated="false" barGap="12.0" categoryGap="35.0" legendVisible="false" prefHeight="280.0" styleClass="repair-chart">
+
+                                <xAxis>
+                                    <CategoryAxis label="Repair Status" />
+                                </xAxis>
+
+                                <yAxis>
+                                    <NumberAxis forceZeroInRange="true" label="Number of Repairs" minorTickVisible="false" />
+                                </yAxis>
+
+                            </BarChart>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- ================= LOW STOCK REPORT ================= -->
+
+                    <VBox spacing="18.0" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                            <VBox spacing="5.0">
+                                <Label styleClass="section-title" text="Low Stock Spare Parts" />
+
+                                <Label styleClass="page-subtitle" text="Monitor spare parts that have reached or fallen below their reorder level." />
+                            </VBox>
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label fx:id="lblLowStockCount" styleClass="warning-tag" text="0 Items" />
+
+                        </HBox>
+
+                        <TableView fx:id="tblLowStock" minHeight="180.0" prefHeight="280.0" styleClass="report-table">
+
+                            <columns>
+
+                                <TableColumn fx:id="colPartId" prefWidth="100.0" text="Part ID" />
+
+                                <TableColumn fx:id="colPartName" prefWidth="200.0" text="Part Name" />
+
+                                <TableColumn fx:id="colCategory" prefWidth="150.0" text="Category" />
+
+                                <TableColumn fx:id="colCurrentStock" prefWidth="130.0" text="Current Stock" />
+
+                                <TableColumn fx:id="colReorderLevel" prefWidth="130.0" text="Reorder Level" />
+
+                                <TableColumn fx:id="colStockStatus" prefWidth="150.0" text="Stock Status" />
+
+                            </columns>
+
+                            <placeholder>
+                                <Label styleClass="empty-table-label" text="No low-stock spare parts found." />
+                            </placeholder>
+
+                        </TableView>
+
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="table-footer-text" text="Items at or below their reorder level require attention." />
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Button fx:id="btnRefreshStock" onAction="#btnRefreshStockOnAction" styleClass="secondary-button" text="↻  Refresh Stock" />
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- ================= REPORT ACTIONS ================= -->
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                        <VBox spacing="5.0">
+                            <Label styleClass="section-title" text="Export Reports" />
+
+                            <Label styleClass="page-subtitle" text="Generate a copy of the current report." />
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="btnExportPDF" onAction="#btnExportPDFOnAction" styleClass="secondary-button" text="↓  Export PDF" />
+
+                        <Button fx:id="btnExportExcel" onAction="#btnExportExcelOnAction" styleClass="primary-button" text="▤  Export Excel" />
+
+                    </HBox>
+
+                    <!-- FOOTER -->
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="footer-subtitle" text="ReTech Repair Management System" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Label styleClass="footer-subtitle" text="Reports &amp; Analytics" />
+                    </HBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
