@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@mainDashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainDashboardPageController">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <left>
+        <VBox minWidth="220" prefWidth="245" spacing="25" styleClass="sidebar">
+
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="28" />
+            </padding>
+
+            <!-- LOGO -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+
+                <StackPane prefHeight="42" prefWidth="42" styleClass="logo-box">
+
+                    <Label styleClass="logo-text" text="R" />
+
+                </StackPane>
+
+                <VBox spacing="2">
+                    <Label styleClass="brand-name" text="ReTech" />
+                    <Label styleClass="brand-subtitle" text="REPAIR MANAGEMENT" />
+                </VBox>
+
+            </HBox>
+
+            <!-- MAIN MENU -->
+            <VBox spacing="8">
+
+                <Label styleClass="menu-heading" text="MAIN MENU" />
+
+                <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button active" text="▦   Dashboard" />
+
+                <Button fx:id="btnRepairRequest" maxWidth="Infinity" onAction="#btnRepairRequestOnAction" styleClass="nav-button" text="▣   Repair Requests" />
+
+                <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="⌕   Devices" />
+
+                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="♙   Customers" />
+
+                <Button fx:id="btnTechnicians" maxWidth="Infinity" onAction="#btnTechniciansOnAction" styleClass="nav-button" text="⚒   Technicians" />
+
+                <Button fx:id="btnInventory" maxWidth="Infinity" onAction="#btnInventoryOnAction" styleClass="nav-button" text="▤   Inventory" />
+
+            </VBox>
+
+            <!-- MANAGEMENT -->
+            <VBox spacing="8">
+
+                <Label styleClass="menu-heading" text="MANAGEMENT" />
+
+                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="▧   Reports" />
+
+                <Button fx:id="btnSettings" maxWidth="Infinity" onAction="#SettingsOnAction" styleClass="nav-button" text="⚙   Settings" />
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- LOGOUT -->
+            <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#btnLogoutOnAction" styleClass="logout-button" text="⇥   Logout" />
+
+            <!-- FOOTER -->
+            <VBox spacing="5" styleClass="sidebar-footer">
+
+                <Label styleClass="footer-title" text="ReTech Management System" />
+
+                <Label styleClass="footer-subtitle" text="Version 1.0.0" />
+
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <center>
+
+        <ScrollPane fitToHeight="false" fitToWidth="true" pannable="true" styleClass="content-scroll">
+
+            <content>
+
+                <VBox spacing="24" styleClass="content-area">
+
+                    <padding>
+                        <Insets bottom="25" left="30" right="30" top="25" />
+                    </padding>
+
+                    <!-- TOP BAR -->
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                            <Label styleClass="page-title" text="Dashboard" />
+
+                            <Label styleClass="page-subtitle" text="Welcome back! Here's your repair overview." />
+
+                        </VBox>
+
+                        <TextField prefWidth="230" promptText="Search anything..." styleClass="search-field" />
+
+                        <Button styleClass="primary-button" text="＋ New Repair" />
+
+                        <Button styleClass="icon-button" text="♧" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="profile-box">
+
+                            <Circle radius="19" styleClass="profile-avatar" />
+
+                            <VBox spacing="3">
+
+                                <Label styleClass="profile-name" text="Admin" />
+
+                                <Label styleClass="profile-role" text="Administrator" />
+
+                            </VBox>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- STATISTICS CARDS -->
+
+                    <GridPane hgap="18" vgap="18">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="0" percentWidth="25" />
+
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="0" percentWidth="25" />
+
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="0" percentWidth="25" />
+
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="0" percentWidth="25" />
+
+                        </columnConstraints>
+
+                        <!-- TOTAL REPAIRS -->
+
+                        <VBox spacing="15" styleClass="stat-card" GridPane.columnIndex="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label styleClass="stat-title" text="Total Repairs" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="stat-icon" text="▣" />
+
+                            </HBox>
+
+                            <Label styleClass="stat-number" text="1,248" />
+
+                            <Label styleClass="stat-positive" text="+12.5%  from last month" />
+
+                        </VBox>
+
+                        <!-- PENDING REPAIRS -->
+
+                        <VBox spacing="15" styleClass="stat-card" GridPane.columnIndex="1">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label styleClass="stat-title" text="Pending Repairs" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="stat-icon" text="◷" />
+
+                            </HBox>
+
+                            <Label styleClass="stat-number" text="186" />
+
+                            <Label styleClass="stat-description" text="Currently waiting" />
+
+                        </VBox>
+
+                        <!-- COMPLETED -->
+
+                        <VBox spacing="15" styleClass="stat-card" GridPane.columnIndex="2">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label styleClass="stat-title" text="Completed" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="stat-icon" text="✓" />
+
+                            </HBox>
+
+                            <Label styleClass="stat-number" text="984" />
+
+                            <Label styleClass="stat-positive" text="+8.2%  from last month" />
+
+                        </VBox>
+
+                        <!-- CUSTOMERS -->
+
+                        <VBox spacing="15" styleClass="stat-card" GridPane.columnIndex="3">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label styleClass="stat-title" text="Total Customers" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="stat-icon" text="♙" />
+
+                            </HBox>
+
+                            <Label styleClass="stat-number" text="752" />
+
+                            <Label styleClass="stat-description" text="Registered customers" />
+
+                        </VBox>
+                  <rowConstraints>
+                     <RowConstraints />
+                  </rowConstraints>
+
+                    </GridPane>
+
+                    <!-- ================= CHARTS ================= -->
+
+                    <HBox minHeight="320" spacing="18">
+
+                        <!-- BAR CHART -->
+
+                        <VBox minWidth="0" spacing="18" styleClass="panel" HBox.hgrow="ALWAYS">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+
+                                    <Label styleClass="section-title" text="Repair Overview" />
+
+                                    <Label styleClass="stat-description" text="Monthly repair performance" />
+
+                                </VBox>
+
+                                <ComboBox prefWidth="120" promptText="This Year" />
+
+                            </HBox>
+
+                            <BarChart fx:id="repairChart" animated="false" barGap="5" categoryGap="20" legendVisible="false" minHeight="220" prefHeight="260" styleClass="dashboard-chart">
+
+                                <xAxis>
+
+                                    <CategoryAxis label="Month" side="BOTTOM" />
+
+                                </xAxis>
+
+                                <yAxis>
+
+                                    <NumberAxis forceZeroInRange="true" label="Repairs" minorTickVisible="false" side="LEFT" />
+
+                                </yAxis>
+
+                            </BarChart>
+
+                        </VBox>
+
+                        <!-- PIE CHART -->
+
+                        <VBox minWidth="260" prefWidth="300" spacing="15" styleClass="panel">
+
+                            <Label styleClass="section-title" text="Repair Status" />
+
+                            <Label styleClass="stat-description" text="Current repair distribution" />
+
+                            <PieChart fx:id="statusChart" animated="false" labelsVisible="false" legendVisible="false" minHeight="180" prefHeight="220" />
+
+                            <!-- PENDING -->
+
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+
+                                <Circle fill="#3B82F6" radius="5" />
+
+                                <Label styleClass="legend-text" text="Pending" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="legend-value" text="186" />
+
+                            </HBox>
+
+                            <!-- COMPLETED -->
+
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+
+                                <Circle fill="#22C55E" radius="5" />
+
+                                <Label styleClass="legend-text" text="Completed" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="legend-value" text="984" />
+
+                            </HBox>
+
+                            <!-- IN PROGRESS -->
+
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+
+                                <Circle fill="#F59E0B" radius="5" />
+
+                                <Label styleClass="legend-text" text="In Progress" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label styleClass="legend-value" text="78" />
+
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- ================= RECENT REPAIRS ================= -->
+
+                    <VBox spacing="15" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="section-title" text="Recent Repair Requests" />
+
+                                <Label styleClass="stat-description" text="Latest device repair activities" />
+
+                            </VBox>
+
+                            <Button styleClass="text-button" text="View All →" />
+
+                        </HBox>
+
+                        <TableView fx:id="recentRepairTable" minHeight="180" prefHeight="220" styleClass="repair-table">
+
+                            <columns>
+
+                                <TableColumn fx:id="colRepairId" prefWidth="110" text="Repair ID" />
+
+                                <TableColumn fx:id="colCustomer" prefWidth="160" text="Customer" />
+
+                                <TableColumn fx:id="colDevice" prefWidth="160" text="Device" />
+
+                                <TableColumn fx:id="colIssue" prefWidth="180" text="Issue" />
+
+                                <TableColumn fx:id="colStatus" prefWidth="130" text="Status" />
+
+                                <TableColumn fx:id="colDate" prefWidth="120" text="Date" />
+
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
