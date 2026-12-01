@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../css/mainDashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customer.CustomerManagementPageController">
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../css/customerPage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customer.CustomerManagementPageController">
 
     <!-- ================= SIDEBAR ================= -->
 
@@ -55,7 +55,7 @@
 
                 <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="⌕   Devices" />
 
-                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button active" text="♙   Customers" />
+                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button-active" text="♙   Customers" />
 
                 <Button fx:id="btnTechnicians" maxWidth="Infinity" onAction="#btnTechniciansOnAction" styleClass="nav-button" text="⚒   Technicians" />
 
