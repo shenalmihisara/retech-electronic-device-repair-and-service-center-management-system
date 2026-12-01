@@ -1,0 +1,128 @@
+
+/* MAIN LAYOUT */
+
+.root {
+    -fx-background-color: #080D16;
+    -fx-font-family: "Segoe UI";
+}
+
+.main-container {
+    -fx-background-color: #080D16;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    -fx-background-color: #0D1523;
+    -fx-border-color: transparent #1D2B40 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand-name {
+    -fx-text-fill: #F1F5F9;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle,
+.menu-heading,
+.footer-subtitle {
+    -fx-text-fill: #718096;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.menu-heading {
+    -fx-padding: 0 0 5 5;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9BAAC0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 14;
+    -fx-background-radius: 7;
+    -fx-max-width: Infinity;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #17263C;
+    -fx-text-fill: white;
+}
+
+.nav-button.active {
+    -fx-background-color: #1D3B64;
+    -fx-text-fill: #60A5FA;
+    -fx-font-weight: bold;
+}
+
+.logout-button {
+    -fx-background-color: #351C28;
+    -fx-text-fill: #FCA5A5;
+    -fx-background-radius: 7;
+    -fx-padding: 12;
+    -fx-max-width: Infinity;
+}
+
+.footer-title {
+    -fx-text-fill: #A8B5C8;
+    -fx-font-size: 11px;
+}
+
+/* HEADER */
+
+.top-bar {
+    -fx-background-color: #0D1523;
+    -fx-border-color: transparent transparent #1D2B40 transparent;
+    -fx-padding: 18 28;
+}
+
+.header-title {
+    -fx-text-fill: #F1F5F9;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #8492A6;
+    -fx-font-size: 11px;
+}
+
+.profile-box {
+    -fx-padding: 5 10;
+}
+
+.profile-name {
+    -fx-text-fill: #F1F5F9;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.profile-role {
+    -fx-text-fill: #8492A6;
+    -fx-font-size: 10px;
+}
+
+/* CONTENT */
+
+.content-area {
+    -fx-background-color: #080D16;
+}
+
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: #080D16;
+}
+
+.content-scroll .scroll-bar:vertical,
+.content-scroll .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}

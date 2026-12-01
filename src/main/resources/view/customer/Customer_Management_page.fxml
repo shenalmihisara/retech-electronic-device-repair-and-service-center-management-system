@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../css/mainDashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customer.CustomerManagementPageController">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <left>
+        <VBox minWidth="220" prefWidth="245" spacing="25" styleClass="sidebar">
+
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="28" />
+            </padding>
+
+            <!-- LOGO -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+
+                <StackPane prefHeight="42" prefWidth="42" styleClass="logo-box">
+
+                    <Label styleClass="logo-text" text="R" />
+
+                </StackPane>
+
+                <VBox spacing="2">
+                    <Label styleClass="brand-name" text="ReTech" />
+                    <Label styleClass="brand-subtitle" text="REPAIR MANAGEMENT" />
+                </VBox>
+
+            </HBox>
+
+            <!-- MAIN MENU -->
+            <VBox spacing="8">
+
+                <Label styleClass="menu-heading" text="MAIN MENU" />
+
+                <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button" text="▦   Dashboard" />
+
+                <Button fx:id="btnRepairRequest" maxWidth="Infinity" onAction="#btnRepairRequestOnAction" styleClass="nav-button" text="▣   Repair Requests" />
+
+                <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="⌕   Devices" />
+
+                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button active" text="♙   Customers" />
+
+                <Button fx:id="btnTechnicians" maxWidth="Infinity" onAction="#btnTechniciansOnAction" styleClass="nav-button" text="⚒   Technicians" />
+
+                <Button fx:id="btnInventory" maxWidth="Infinity" onAction="#btnInventoryOnAction" styleClass="nav-button" text="▤   Inventory" />
+
+            </VBox>
+
+            <!-- MANAGEMENT -->
+            <VBox spacing="8">
+
+                <Label styleClass="menu-heading" text="MANAGEMENT" />
+
+                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="▧   Reports" />
+
+                <Button fx:id="btnSettings" maxWidth="Infinity" onAction="#SettingsOnAction" styleClass="nav-button" text="⚙   Settings" />
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- LOGOUT -->
+            <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#btnLogoutOnAction" styleClass="logout-button" text="⇥   Logout" />
+
+            <!-- FOOTER -->
+            <VBox spacing="5" styleClass="sidebar-footer">
+
+                <Label styleClass="footer-title" text="ReTech Management System" />
+
+                <Label styleClass="footer-subtitle" text="Version 1.0.0" />
+
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <center>
+
+        <ScrollPane fitToHeight="false" fitToWidth="true" pannable="true" styleClass="content-scroll">
+
+            <content>
+
+                <VBox spacing="24" styleClass="content-area">
+
+                    <padding>
+                        <Insets bottom="25" left="30" right="30" top="25" />
+                    </padding>
+
+                    <!-- ================= TOP BAR ================= -->
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                            <Label styleClass="page-title" text="Customer Management" />
+
+                            <Label styleClass="page-subtitle" text="Manage customer information and records." />
+
+                        </VBox>
+
+                        <TextField prefWidth="230" promptText="Search anything..." styleClass="search-field" />
+
+                        <Button styleClass="primary-button" text="＋ New Repair" />
+
+                        <Button styleClass="icon-button" text="♧" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="profile-box">
+
+                            <Circle radius="19" styleClass="profile-avatar" />
+
+                            <VBox spacing="3">
+
+                                <Label styleClass="profile-name" text="Admin" />
+
+                                <Label styleClass="profile-role" text="Administrator" />
+
+                            </VBox>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- ================= CUSTOMER FORM ================= -->
+
+                    <VBox spacing="18" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="section-title" text="Customer Information" />
+
+                                <Label styleClass="stat-description" text="Enter and manage customer details." />
+
+                            </VBox>
+
+                            <Label styleClass="section-tag" text="CUSTOMER DETAILS" />
+
+                        </HBox>
+
+                        <GridPane hgap="18" vgap="15">
+
+                            <columnConstraints>
+
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="0" percentWidth="50" />
+
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="0" percentWidth="50" />
+
+                            </columnConstraints>
+
+                            <!-- CUSTOMER ID -->
+
+                            <VBox spacing="7" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                                <Label styleClass="field-label" text="Customer ID" />
+
+                                <TextField fx:id="txtCustomerId" promptText="Enter customer ID" styleClass="input-field" />
+
+                            </VBox>
+
+                            <!-- FULL NAME -->
+
+                            <VBox spacing="7" GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                                <Label styleClass="field-label" text="Full Name" />
+
+                                <TextField fx:id="txtFullName" promptText="Enter full name" styleClass="input-field" />
+
+                            </VBox>
+
+                            <!-- EMAIL -->
+
+                            <VBox spacing="7" GridPane.columnIndex="0" GridPane.rowIndex="1">
+
+                                <Label styleClass="field-label" text="Email Address" />
+
+                                <TextField fx:id="txtEmail" promptText="Enter email address" styleClass="input-field" />
+
+                            </VBox>
+
+                            <!-- PHONE -->
+
+                            <VBox spacing="7" GridPane.columnIndex="1" GridPane.rowIndex="1">
+
+                                <Label styleClass="field-label" text="Phone Number" />
+
+                                <TextField fx:id="txtPhone" promptText="Enter phone number" styleClass="input-field" />
+
+                            </VBox>
+
+                            <!-- ADDRESS -->
+
+                            <VBox spacing="7" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+
+                                <Label styleClass="field-label" text="Address" />
+
+                                <TextField fx:id="txtAddress" promptText="Enter customer address" styleClass="input-field" />
+
+                            </VBox>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+
+                        </GridPane>
+
+                        <!-- ACTION BUTTONS -->
+
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+
+                            <Button fx:id="btnAdd" styleClass="primary-button" text="+  Add Customer" />
+
+                            <Button fx:id="btnUpdate" styleClass="secondary-button" text="Update" />
+
+                            <Button fx:id="btnDelete" styleClass="delete-button" text="Delete" />
+
+                            <Button fx:id="btnClear" styleClass="clear-button" text="Clear" />
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- ================= CUSTOMER TABLE ================= -->
+
+                    <VBox spacing="15" styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="section-title" text="All Customers" />
+
+                                <Label styleClass="stat-description" text="Latest registered customer records." />
+
+                            </VBox>
+
+                            <TextField fx:id="txtSearch" prefWidth="250" promptText="Search ID, name or phone..." styleClass="search-field" />
+
+                            <Button styleClass="primary-button" text="Search" />
+
+                        </HBox>
+
+                        <TableView fx:id="tblCustomers" minHeight="220" prefHeight="300" styleClass="repair-table">
+
+                            <placeholder>
+                                <Label text="No customer records available" />
+                            </placeholder>
+
+                            <columns>
+
+                                <TableColumn fx:id="colCustomerId" prefWidth="110" text="Customer ID" />
+
+                                <TableColumn fx:id="colFullName" prefWidth="180" text="Full Name" />
+
+                                <TableColumn fx:id="colEmail" prefWidth="210" text="Email Address" />
+
+                                <TableColumn fx:id="colPhone" prefWidth="150" text="Phone Number" />
+
+                                <TableColumn fx:id="colAddress" prefWidth="250" text="Address" />
+
+                            </columns>
+
+                        </TableView>
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <Label styleClass="stat-description" text="Customer records" />
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label fx:id="lblCustomerCount" styleClass="legend-value" text="Total Customers: 0" />
+
+                        </HBox>
+
+                    </VBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
