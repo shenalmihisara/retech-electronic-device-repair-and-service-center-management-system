@@ -130,7 +130,7 @@ public class CustomerManagementPageController {
 
     @FXML
     void btnSpearPartsOnAction(ActionEvent event) {
-        SceanManager.switchPage("/view/report/report_page.fxml");
+        SceanManager.switchPage("/view/spareParts/spare_parts_management_page.fxml");
     }
 
 }

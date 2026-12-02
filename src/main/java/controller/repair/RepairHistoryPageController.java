@@ -156,7 +156,7 @@ public class RepairHistoryPageController {
 
     @FXML
     void btnPaymentOnAction(ActionEvent event) {
-        SceanManager.switchPage("/view/repair/repair_history_page.fxml");
+        SceanManager.switchPage("/view/payment/payment_page.fxml");
     }
 
     @FXML
@@ -171,6 +171,7 @@ public class RepairHistoryPageController {
 
     @FXML
     void btnReportsOnAction(ActionEvent event) {
+        SceanManager.switchPage("/view/report/report_page.fxml");
     }
 
     @FXML
