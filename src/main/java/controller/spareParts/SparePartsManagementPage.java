@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import scean.SceanManager;
 
 public class SparePartsManagementPage {
 
@@ -154,12 +155,12 @@ public class SparePartsManagementPage {
 
     @FXML
     void btnCustomerOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/customer/Customer_Management_page.fxml");
     }
 
     @FXML
     void btnDashboardOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/mainDashboard/Main_Dashboard_Page.fxml");
     }
 
     @FXML
@@ -169,12 +170,12 @@ public class SparePartsManagementPage {
 
     @FXML
     void btnDevicesOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_registation_page.fxml");
     }
 
     @FXML
     void btnHistoryOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_history_page.fxml");
     }
 
     @FXML
@@ -189,17 +190,17 @@ public class SparePartsManagementPage {
 
     @FXML
     void btnPaymentOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/payment/payment_page.fxml");
     }
 
     @FXML
     void btnRepairOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_management_page.fxml");
     }
 
     @FXML
     void btnReportsOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/report/report_page.fxml");
     }
 
     @FXML

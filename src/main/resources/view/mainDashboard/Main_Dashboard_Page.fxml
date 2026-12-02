@@ -27,65 +27,68 @@
     <!-- ================= SIDEBAR ================= -->
 
     <left>
-        <VBox minWidth="220" prefWidth="245" spacing="25" styleClass="sidebar">
+        <VBox minWidth="220.0" prefWidth="245.0" spacing="25.0" styleClass="sidebar">
 
             <padding>
-                <Insets bottom="20" left="20" right="20" top="28" />
+                <Insets bottom="20" left="18" right="18" top="28" />
             </padding>
 
             <!-- LOGO -->
-            <HBox alignment="CENTER_LEFT" spacing="12">
 
-                <StackPane prefHeight="42" prefWidth="42" styleClass="logo-box">
+            <VBox spacing="5.0">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
 
-                    <Label styleClass="logo-text" text="R" />
+                    <StackPane prefHeight="42.0" prefWidth="42.0" styleClass="logo-box">
+                        <Label styleClass="logo-text" text="R" />
+                    </StackPane>
 
-                </StackPane>
+                    <VBox spacing="2.0">
+                        <Label styleClass="brand-name" text="ReTech" />
+                        <Label styleClass="brand-subtitle" text="SERVICE MANAGEMENT" />
+                    </VBox>
 
-                <VBox spacing="2">
-                    <Label styleClass="brand-name" text="ReTech" />
-                    <Label styleClass="brand-subtitle" text="REPAIR MANAGEMENT" />
-                </VBox>
-
-            </HBox>
+                </HBox>
+            </VBox>
 
             <!-- MAIN MENU -->
-            <VBox spacing="8">
+
+            <VBox spacing="8.0">
 
                 <Label styleClass="menu-heading" text="MAIN MENU" />
 
                 <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button-active" text="▦   Dashboard" />
 
-                <Button fx:id="btnRepairRequest" maxWidth="Infinity" onAction="#btnRepairRequestOnAction" styleClass="nav-button" text="▣   Repair Requests" />
+                <Button fx:id="btnRepairs" maxWidth="Infinity" onAction="#btnRepairOnAction" styleClass="nav-button" text="▣   Repairs" />
 
-                <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="⌕   Devices" />
+                <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="+   Devices" />
 
-                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="♙   Customers" />
+                <Button fx:id="btnCustomer" maxWidth="Infinity" onAction="#btnCustomerOnAction" styleClass="nav-button" text="♙   Customers" />
 
-                <Button fx:id="btnTechnicians" maxWidth="Infinity" onAction="#btnTechniciansOnAction" styleClass="nav-button" text="⚒   Technicians" />
+                <Button fx:id="btnSpearParts" maxWidth="Infinity" onAction="#btnSpearPartsOnAction" styleClass="nav-button" text="♟   Spear Parts" />
 
-                <Button fx:id="btnInventory" maxWidth="Infinity" onAction="#btnInventoryOnAction" styleClass="nav-button" text="▤   Inventory" />
+                <Button fx:id="btnPayment" maxWidth="Infinity" onAction="#btnPaymentOnAction" styleClass="nav-button" text="💲   Payment" />
 
             </VBox>
 
             <!-- MANAGEMENT -->
-            <VBox spacing="8">
+
+            <VBox spacing="8.0">
 
                 <Label styleClass="menu-heading" text="MANAGEMENT" />
 
-                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="▧   Reports" />
+                <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#btnHistoryOnAction" styleClass="nav-button" text="⌛︎History" />
 
-                <Button fx:id="btnSettings" maxWidth="Infinity" onAction="#SettingsOnAction" styleClass="nav-button" text="⚙   Settings" />
+                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="📝   Reports" />
 
             </VBox>
 
             <Region VBox.vgrow="ALWAYS" />
 
             <!-- LOGOUT -->
+
             <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#btnLogoutOnAction" styleClass="logout-button" text="⇥   Logout" />
 
-            <!-- FOOTER -->
-            <VBox spacing="5" styleClass="sidebar-footer">
+            <VBox spacing="4.0" styleClass="sidebar-footer">
 
                 <Label styleClass="footer-title" text="ReTech Management System" />
 

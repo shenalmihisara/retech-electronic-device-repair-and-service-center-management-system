@@ -14,10 +14,10 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<?import javafx.scene.layout.StackPane?>
 <BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="700.0" prefWidth="1200.0" styleClass="root" stylesheets="@../../view/css/reports.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.report.ReportPageController">
 
     <!-- ================= SIDEBAR ================= -->
@@ -54,7 +54,7 @@
 
                 <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button" text="▦   Dashboard" />
 
-                <Button fx:id="btnRepairs" maxWidth="Infinity" onAction="#btnRepairOnAction" styleClass="nav-button-active" text="▣   Repairs" />
+                <Button fx:id="btnRepairs" maxWidth="Infinity" onAction="#btnRepairOnAction" styleClass="nav-button" text="▣   Repairs" />
 
                 <Button fx:id="btnDevices" maxWidth="Infinity" onAction="#btnDevicesOnAction" styleClass="nav-button" text="+   Devices" />
 
@@ -72,9 +72,9 @@
 
                 <Label styleClass="menu-heading" text="MANAGEMENT" />
 
-                <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#btnHistoryOnAction" styleClass="nav-button" text="⌛︎History" />
+                <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#btnHistoryOnAction" styleClass="nav-button" text="⌛    History" />
 
-                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="📝   Reports" />
+                <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button-active" text="📝   Reports" />
 
             </VBox>
 
