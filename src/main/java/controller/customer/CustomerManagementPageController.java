@@ -142,7 +142,7 @@ public class CustomerManagementPageController implements Initializable {
 
         CustomerDto customerDto = new CustomerDto();
 
-        customerDto.setId(customer.genarateMemberId());
+        customerDto.setId(txtCustomerId.getText());
         customerDto.setName(txtFullName.getText());
         customerDto.setEmail(txtEmail.getText());
         customerDto.setPhoneNum(Integer.valueOf(txtPhone.getText()));
@@ -161,6 +161,13 @@ public class CustomerManagementPageController implements Initializable {
 
         if (registerCustomer){
             new Alert(Alert.AlertType.INFORMATION,"Sucess").show();
+
+            txtFullName.clear();
+            txtEmail.clear();
+            txtAddress.clear();
+            txtPhone.clear();
+            txtCustomerId.setText(customer.genarateMemberId());
+
         }else {
             new Alert(Alert.AlertType.ERROR,"Error").show();
         }

@@ -8,10 +8,11 @@ import org.hibernate.Transaction;
 
 public class CustomerRepository {
 
-    Session session = HibernateUtill.getSession();
     CustomerEntity customer = new CustomerEntity();
 
     public boolean registerCustomer(CustomerDto customerDto) {
+
+        Session session = HibernateUtill.getSession();
 
         Transaction transaction = session.beginTransaction();
 
@@ -29,6 +30,9 @@ public class CustomerRepository {
     }
 
     public String genarateId() {
+
+        Session session = HibernateUtill.getSession();
+
             String lastId = session.createQuery(
                             "SELECT c.id FROM CustomerEntity c ORDER BY c.id DESC",
                             String.class
@@ -38,6 +42,10 @@ public class CustomerRepository {
 
             if (lastId == null){
                 return "C001";
+            }
+
+            if (!lastId.matches("C\\d+")){
+                throw new IllegalStateException("Invalide customer id in database: " + lastId);
             }
 
             int number = Integer.parseInt(lastId.substring(1));
