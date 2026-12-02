@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import scean.SceanManager;
 
 public class PaymentPageController {
 
@@ -154,82 +155,74 @@ public class PaymentPageController {
 
     @FXML
     void btnCalculateOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnConfirmCollectionOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnCustomerOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/customer/Customer_Management_page.fxml");
     }
 
     @FXML
     void btnDashboardOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/mainDashboard/Main_Dashboard_Page.fxml");
     }
 
     @FXML
     void btnDevicesOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_registation_page.fxml");
     }
 
     @FXML
     void btnExportPDFOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnHistoryOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_history_page.fxml");
     }
 
     @FXML
     void btnLoadRepairOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_management_page.fxml");
     }
 
     @FXML
     void btnLogoutOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnPaymentOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/payment/payment_page.fxml");
     }
 
     @FXML
     void btnPrintInvoiceOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnRepairOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/repair/repair_management_page.fxml");
     }
 
     @FXML
     void btnReportsOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnSavePaymentOnAction(ActionEvent event) {
-
     }
 
     @FXML
     void btnSpearPartsOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/spareParts/spare_parts_management_page.fxml");
     }
 
 }
