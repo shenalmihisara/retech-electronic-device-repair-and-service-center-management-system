@@ -27,4 +27,21 @@ public class CustomerRepository {
         return true;
 
     }
+
+    public String genarateId() {
+            String lastId = session.createQuery(
+                            "SELECT c.id FROM CustomerEntity c ORDER BY c.id DESC",
+                            String.class
+                    )
+                    .setMaxResults(1)
+                    .uniqueResult();
+
+            if (lastId == null){
+                return "C001";
+            }
+
+            int number = Integer.parseInt(lastId.substring(1));
+
+            return String.format("C%03d", number + 1);
+    }
 }

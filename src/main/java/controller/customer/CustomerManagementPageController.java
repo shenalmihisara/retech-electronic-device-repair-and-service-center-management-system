@@ -2,13 +2,17 @@ package controller.customer;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import model.dto.CustomerDto;
 import scean.SceanManager;
 import service.CustomerManagementService;
 import service.impl.CustomerManagementServiceImpl;
 
-public class CustomerManagementPageController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class CustomerManagementPageController implements Initializable {
 
     CustomerManagementService customer = new CustomerManagementServiceImpl();
 
@@ -138,11 +142,20 @@ public class CustomerManagementPageController {
 
         CustomerDto customerDto = new CustomerDto();
 
-        customerDto.setId(txtCustomerId.getId());
+        customerDto.setId(customer.genarateMemberId());
         customerDto.setName(txtFullName.getText());
         customerDto.setEmail(txtEmail.getText());
         customerDto.setPhoneNum(Integer.valueOf(txtPhone.getText()));
         customerDto.setAddress(txtAddress.getText());
+
+        if (customerDto.getId() == null || customerDto.getId().trim().isEmpty() ||
+            customerDto.getName() == null || customerDto.getName().trim().isEmpty() ||
+            customerDto.getEmail() == null || customerDto.getEmail().trim().isEmpty()||
+            customerDto.getPhoneNum() == null ||
+            customerDto.getAddress() == null || customerDto.getAddress().trim().isEmpty()
+        ){
+            new Alert(Alert.AlertType.WARNING,"Fill all requird fields");
+        }
 
         boolean registerCustomer = customer.registerCustomer(customerDto);
 
@@ -151,5 +164,10 @@ public class CustomerManagementPageController {
         }else {
             new Alert(Alert.AlertType.ERROR,"Error").show();
         }
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        txtCustomerId.setText(customer.genarateMemberId());
     }
 }

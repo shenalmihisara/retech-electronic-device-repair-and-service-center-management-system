@@ -12,4 +12,9 @@ public class CustomerManagementServiceImpl implements CustomerManagementService 
     public boolean registerCustomer(CustomerDto customerDto) {
         return customerRepository.registerCustomer(customerDto);
     }
+
+    @Override
+    public String genarateMemberId() {
+        return customerRepository.genarateId();
+    }
 }
