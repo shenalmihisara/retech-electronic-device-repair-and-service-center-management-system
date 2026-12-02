@@ -6,6 +6,8 @@ import model.entity.CustomerEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.List;
+
 public class CustomerRepository {
 
     CustomerEntity customer = new CustomerEntity();
@@ -51,5 +53,23 @@ public class CustomerRepository {
             int number = Integer.parseInt(lastId.substring(1));
 
             return String.format("C%03d", number + 1);
+    }
+
+    public List<CustomerEntity> getAllCustomer() {
+
+        Session session = HibernateUtill.getSession();
+
+        String HQL = "FROM CustomerEntity";
+
+        return session.createQuery(HQL, CustomerEntity.class).list();
+    }
+
+    public Long customerCount() {
+        Session session = HibernateUtill.getSession();
+
+        String HQL = "SELECT COUNT(c) FROM CustomerEntity c";
+
+        return session.createQuery(HQL, Long.class).uniqueResult();
+
     }
 }

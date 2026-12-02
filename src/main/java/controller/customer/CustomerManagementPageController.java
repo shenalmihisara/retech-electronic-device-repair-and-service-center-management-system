@@ -1,10 +1,13 @@
 package controller.customer;
 
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import model.dto.CustomerDto;
+import model.entity.CustomerEntity;
 import scean.SceanManager;
 import service.CustomerManagementService;
 import service.impl.CustomerManagementServiceImpl;
@@ -56,25 +59,25 @@ public class CustomerManagementPageController implements Initializable {
     private Button btnUpdate;
 
     @FXML
-    private TableColumn<?, ?> colAddress;
+    private TableColumn<CustomerDto, String> colAddress;
 
     @FXML
-    private TableColumn<?, ?> colCustomerId;
+    private TableColumn<CustomerDto, String> colCustomerId;
 
     @FXML
-    private TableColumn<?, ?> colEmail;
+    private TableColumn<CustomerDto, String> colEmail;
 
     @FXML
-    private TableColumn<?, ?> colFullName;
+    private TableColumn<CustomerDto, String> colFullName;
 
     @FXML
-    private TableColumn<?, ?> colPhone;
+    private TableColumn<CustomerDto, Integer> colPhone;
 
     @FXML
     private Label lblCustomerCount;
 
     @FXML
-    private TableView<?> tblCustomers;
+    private TableView<CustomerDto> tblCustomers;
 
     @FXML
     private TextField txtAddress;
@@ -173,8 +176,20 @@ public class CustomerManagementPageController implements Initializable {
         }
     }
 
+    public void loadCustomer(){
+        colCustomerId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colFullName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
+        colPhone.setCellValueFactory(new PropertyValueFactory<>("phoneNum"));
+        colAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
+
+        tblCustomers.setItems(FXCollections.observableList(customer.getAllCustomer()));
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         txtCustomerId.setText(customer.genarateMemberId());
+        loadCustomer();
+        lblCustomerCount.setText("Customer count : " + String.valueOf(customer.customerCount()));
     }
 }
