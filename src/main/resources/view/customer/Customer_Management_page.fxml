@@ -231,7 +231,7 @@
 
                         <HBox alignment="CENTER_LEFT" spacing="12">
 
-                            <Button fx:id="btnAdd" styleClass="primary-button" text="+  Add Customer" />
+                            <Button fx:id="btnAddCustomer" onAction="#btnAddCustomerOnAction" styleClass="primary-button" text="+  Add Customer" />
 
                             <Button fx:id="btnUpdate" styleClass="secondary-button" text="Update" />
 

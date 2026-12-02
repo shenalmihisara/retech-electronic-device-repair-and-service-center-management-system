@@ -2,17 +2,18 @@ package controller.customer;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import model.dto.CustomerDto;
 import scean.SceanManager;
+import service.CustomerManagementService;
+import service.impl.CustomerManagementServiceImpl;
 
 public class CustomerManagementPageController {
 
+    CustomerManagementService customer = new CustomerManagementServiceImpl();
+
     @FXML
-    private Button btnAdd;
+    public Button btnAddCustomer;
 
     @FXML
     private Button btnClear;
@@ -133,4 +134,22 @@ public class CustomerManagementPageController {
         SceanManager.switchPage("/view/spareParts/spare_parts_management_page.fxml");
     }
 
+    public void btnAddCustomerOnAction(ActionEvent actionEvent) {
+
+        CustomerDto customerDto = new CustomerDto();
+
+        customerDto.setId(txtCustomerId.getId());
+        customerDto.setName(txtFullName.getText());
+        customerDto.setEmail(txtEmail.getText());
+        customerDto.setPhoneNum(Integer.valueOf(txtPhone.getText()));
+        customerDto.setAddress(txtAddress.getText());
+
+        boolean registerCustomer = customer.registerCustomer(customerDto);
+
+        if (registerCustomer){
+            new Alert(Alert.AlertType.INFORMATION,"Sucess").show();
+        }else {
+            new Alert(Alert.AlertType.ERROR,"Error").show();
+        }
+    }
 }
