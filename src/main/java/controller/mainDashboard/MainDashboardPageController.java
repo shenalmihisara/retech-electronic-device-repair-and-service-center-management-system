@@ -20,22 +20,22 @@ public class MainDashboardPageController {
     private Button btnDevices;
 
     @FXML
-    private Button btnInventory;
+    private Button btnHistory;
 
     @FXML
     private Button btnLogout;
 
     @FXML
-    private Button btnRepairRequest;
+    private Button btnPayment;
+
+    @FXML
+    private Button btnRepairs;
 
     @FXML
     private Button btnReports;
 
     @FXML
-    private Button btnSettings;
-
-    @FXML
-    private Button btnTechnicians;
+    private Button btnSpearParts;
 
     @FXML
     private TableColumn<?, ?> colCustomer;
@@ -65,7 +65,7 @@ public class MainDashboardPageController {
     private PieChart statusChart;
 
     @FXML
-    void SettingsOnAction(ActionEvent event) {
+    void btnCustomerOnAction(ActionEvent event) {
 
     }
 
@@ -80,7 +80,7 @@ public class MainDashboardPageController {
     }
 
     @FXML
-    void btnInventoryOnAction(ActionEvent event) {
+    void btnHistoryOnAction(ActionEvent event) {
 
     }
 
@@ -90,7 +90,12 @@ public class MainDashboardPageController {
     }
 
     @FXML
-    void btnRepairRequestOnAction(ActionEvent event) {
+    void btnPaymentOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void btnRepairOnAction(ActionEvent event) {
 
     }
 
@@ -100,7 +105,7 @@ public class MainDashboardPageController {
     }
 
     @FXML
-    void btnTechniciansOnAction(ActionEvent event) {
+    void btnSpearPartsOnAction(ActionEvent event) {
 
     }
 
