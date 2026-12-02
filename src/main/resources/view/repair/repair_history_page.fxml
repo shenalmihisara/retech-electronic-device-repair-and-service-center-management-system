@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../../view/css/repairHistory.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repair.RepairHistoryPage">
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../../view/css/repairHistory.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repair.RepairHistoryPageController">
 
     <!-- ================= SIDEBAR ================= -->
 

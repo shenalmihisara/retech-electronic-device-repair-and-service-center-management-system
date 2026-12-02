@@ -11,7 +11,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import scean.SceanManager;
 
-public class RepairHistoryPage {
+public class RepairHistoryPageController {
 
     @FXML
     private Button btnCustomer;
