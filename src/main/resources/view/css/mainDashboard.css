@@ -5,90 +5,115 @@
 }
 
 /* SIDEBAR */
+
 .sidebar {
     -fx-background-color: #0D1523;
-    -fx-border-color: transparent #1B293B transparent transparent;
+    -fx-pref-width: 245px;
+    -fx-min-width: 220px;
+    -fx-border-color: transparent #1E293B transparent transparent;
 }
 
 .logo-box {
     -fx-background-color: #2563EB;
-    -fx-background-radius: 12;
+    -fx-background-radius: 10;
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+    -fx-alignment: CENTER;
 }
 
 .logo-text {
-    -fx-text-fill: white;
-    -fx-font-size: 24px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
 }
 
 .brand-name {
-    -fx-text-fill: white;
-    -fx-font-size: 21px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
 .brand-subtitle {
     -fx-text-fill: #64748B;
     -fx-font-size: 9px;
+    -fx-font-weight: bold;
 }
 
 .menu-heading {
     -fx-text-fill: #64748B;
     -fx-font-size: 10px;
     -fx-font-weight: bold;
-    -fx-padding: 12 0 7 5;
+    -fx-padding: 8 8 6 8;
 }
+
+/* SIDEBAR NAVIGATION */
 
 .nav-button {
     -fx-background-color: transparent;
     -fx-text-fill: #94A3B8;
     -fx-font-size: 13px;
+    -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 13 12;
+    -fx-padding: 13 14;
     -fx-background-radius: 8;
     -fx-cursor: hand;
+    -fx-pref-height: 43px;
 }
 
 .nav-button:hover {
-    -fx-background-color: #17263B;
-    -fx-text-fill: white;
+    -fx-background-color: #172438;
+    -fx-text-fill: #FFFFFF;
 }
 
+.nav-button-active,
 .nav-button.active {
-    -fx-background-color: #1D4ED8;
-    -fx-text-fill: white;
+    -fx-background-color: #1D3B68;
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-pref-height: 43px;
 }
 
-.sidebar-footer {
-    -fx-border-color: #253449 transparent transparent transparent;
-    -fx-padding: 18 0 0 0;
-}
-
-.footer-title {
-    -fx-text-fill: #94A3B8;
-    -fx-font-size: 11px;
-}
-
-.footer-subtitle {
-    -fx-text-fill: #64748B;
-    -fx-font-size: 10px;
+.nav-button-active:hover,
+.nav-button.active:hover {
+    -fx-background-color: #254B80;
 }
 
 .logout-button {
-    -fx-background-color: #241923;
+    -fx-background-color: transparent;
     -fx-text-fill: #F87171;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 13 12;
+    -fx-padding: 13 14;
     -fx-background-radius: 8;
     -fx-cursor: hand;
 }
 
 .logout-button:hover {
-    -fx-background-color: #3B2028;
-    -fx-text-fill: #FCA5A5;
+    -fx-background-color: #351C27;
+}
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+    -fx-padding: 15 5 0 5;
+    -fx-border-color: #26364B transparent transparent transparent;
+}
+
+.footer-title {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.footer-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 9px;
 }
 
 /* MAIN CONTENT */

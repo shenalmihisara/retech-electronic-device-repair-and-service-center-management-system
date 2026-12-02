@@ -54,7 +54,7 @@
 
                 <Label styleClass="menu-heading" text="MAIN MENU" />
 
-                <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button active" text="▦   Dashboard" />
+                <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button-active" text="▦   Dashboard" />
 
                 <Button fx:id="btnRepairRequest" maxWidth="Infinity" onAction="#btnRepairRequestOnAction" styleClass="nav-button" text="▣   Repair Requests" />
 
