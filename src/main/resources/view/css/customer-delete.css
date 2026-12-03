@@ -1,0 +1,231 @@
+
+/* ==============================
+   ROOT
+============================== */
+
+.root {
+    -fx-background-color: #0B1930;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ==============================
+   SCROLL PANE
+============================== */
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: #0B1930;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #0B1930;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: #0B1930;
+    -fx-pref-width: 8px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #304969;
+    -fx-background-radius: 10px;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #132744;
+}
+
+/* ==============================
+   HEADINGS
+============================== */
+
+.heading {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #91A4C0;
+}
+
+.section-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ==============================
+   FORM CARD
+============================== */
+
+.form-card {
+    -fx-background-color: #132744;
+    -fx-background-radius: 14px;
+    -fx-border-color: #263E60;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-padding: 24px;
+}
+
+/* ==============================
+   FIELD LABELS
+============================== */
+
+.field-label {
+    -fx-text-fill: #C6D5EA;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ==============================
+   TEXT FIELD
+============================== */
+
+.input-field {
+    -fx-background-color: #0B1930;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #7185A3;
+
+    -fx-border-color: #304969;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+
+    -fx-font-size: 13px;
+    -fx-pref-height: 40px;
+    -fx-padding: 0 12px;
+}
+
+.input-field:focused {
+    -fx-border-color: #3B82F6;
+    -fx-border-width: 1.5px;
+}
+
+/* ==============================
+   CUSTOMER DETAIL LABELS
+============================== */
+
+.detail-value {
+    -fx-font-size: 13px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: normal;
+}
+
+/* ==============================
+   GET DETAILS BUTTON
+============================== */
+
+.get-details-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.get-details-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.get-details-button:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+/* ==============================
+   CANCEL BUTTON
+============================== */
+
+.cancel-button {
+    -fx-background-color: #263E60;
+    -fx-text-fill: #D6E3F5;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #344F73;
+}
+
+.cancel-button:pressed {
+    -fx-background-color: #1E3354;
+}
+
+/* ==============================
+   DELETE BUTTON
+============================== */
+
+.delete-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.delete-button:pressed {
+    -fx-background-color: #991B1B;
+}
+
+.delete-button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+/* ==============================
+   WARNING CARD
+============================== */
+
+.warning-card {
+    -fx-background-color: #321D2B;
+    -fx-background-radius: 10px;
+
+    -fx-border-color: #8B3545;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+
+    -fx-padding: 15px;
+}
+
+/* WARNING ICON */
+
+.warning-icon {
+    -fx-text-fill: #F87171;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+/* WARNING HEADING */
+
+.warning-heading {
+    -fx-text-fill: #FCA5A5;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* WARNING MESSAGE */
+
+.warning-message {
+    -fx-text-fill: #F1C5CC;
+    -fx-font-size: 12px;
+}
