@@ -72,4 +72,47 @@ public class CustomerRepository {
         return session.createQuery(HQL, Long.class).uniqueResult();
 
     }
+
+    public CustomerEntity updateCustomerData(String id) {
+        Session session = HibernateUtill.getSession();
+
+        String HQL = "FROM CustomerEntity WHERE id = :id";
+
+        return session.createQuery(HQL, CustomerEntity.class)
+                .setParameter("id", id)
+                .uniqueResult();
+    }
+
+    public boolean updateCustomer(String id, String name, String email, String phoneNum, String address) {
+        Session session = HibernateUtill.getSession();
+
+        Transaction transaction = session.beginTransaction();
+
+        String HQL = "UPDATE CustomerEntity SET " +
+                "name = :name, " +
+                "email = :email, " +
+                "phoneNum = :phoneNum, " +
+                "address = :address " +
+                "WHERE id = :id";
+
+        int row = session.createMutationQuery(HQL)
+                .setParameter("id", id)
+                .setParameter("name", name)
+                .setParameter("email", email)
+                .setParameter("phoneNum", phoneNum)
+                .setParameter("address", address)
+                .executeUpdate();
+
+        transaction.commit();
+
+        return row > 0;
+    }
+
+    public boolean isCustomerExists(String id) {
+        Session session = HibernateUtill.getSession();
+
+        CustomerEntity customer = session.find(CustomerEntity.class, id);
+
+        return customer != null;
+    }
 }

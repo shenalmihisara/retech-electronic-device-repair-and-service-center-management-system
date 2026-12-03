@@ -3,12 +3,12 @@ package service.impl;
 import model.dto.CustomerDto;
 import model.entity.CustomerEntity;
 import repository.CustomerRepository;
-import service.CustomerManagementService;
+import service.CustomerService;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CustomerManagementServiceImpl implements CustomerManagementService {
+public class CustomerServiceImpl implements CustomerService {
 
     CustomerRepository customerRepository = new CustomerRepository();
 
@@ -44,5 +44,33 @@ public class CustomerManagementServiceImpl implements CustomerManagementService 
     @Override
     public Long customerCount() {
         return customerRepository.customerCount();
+    }
+
+    @Override
+    public CustomerDto updateCustomerData(String id) {
+        CustomerEntity customer = customerRepository.updateCustomerData(id);
+        CustomerDto customerDto = new CustomerDto(
+                customer.getId(),
+                customer.getName(),
+                customer.getEmail(),
+                customer.getPhoneNum(),
+                customer.getAddress()
+        );
+
+        return customerDto;
+    }
+
+    @Override
+    public boolean updateCustomer(String id, String name, String email, String phoneNum, String address) {
+        return customerRepository.updateCustomer(id, name, email, phoneNum, address);
+    }
+
+    @Override
+    public boolean customerIsExist(String id) {
+        boolean customerFound = customerRepository.isCustomerExists(id);
+        if (customerFound){
+            return true;
+        }
+        return false;
     }
 }

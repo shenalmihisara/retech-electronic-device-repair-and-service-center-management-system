@@ -4,7 +4,7 @@ import model.dto.CustomerDto;
 
 import java.util.List;
 
-public interface CustomerManagementService {
+public interface CustomerService {
     boolean registerCustomer(CustomerDto customerDto);
 
     String genarateMemberId();
@@ -12,4 +12,10 @@ public interface CustomerManagementService {
     List<CustomerDto> getAllCustomer();
 
     Long customerCount();
+
+    CustomerDto updateCustomerData(String text);
+
+    boolean updateCustomer(String id, String name, String email, String phoneNum, String address);
+
+    boolean customerIsExist(String id);
 }

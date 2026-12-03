@@ -233,9 +233,9 @@
 
                             <Button fx:id="btnAddCustomer" onAction="#btnAddCustomerOnAction" styleClass="primary-button" text="+  Add Customer" />
 
-                            <Button fx:id="btnUpdate" styleClass="secondary-button" text="Update" />
+                            <Button fx:id="btnUpdate" onAction="#btnUpdateOnAction" styleClass="secondary-button" text="Update" />
 
-                            <Button fx:id="btnDelete" styleClass="delete-button" text="Delete" />
+                            <Button fx:id="btnDelete" onAction="#btnDeleteOnAction" styleClass="delete-button" text="Delete" />
 
                             <Button fx:id="btnClear" onAction="#btnClearOnAction" styleClass="clear-button" text="Clear" />
 
