@@ -208,6 +208,7 @@ public class CustomerManagementPageController implements Initializable {
     public void btnRefreshOnAction(ActionEvent actionEvent) {
         loadCustomer();
         lblCustomerCount.setText("Customer count : " + String.valueOf(customer.customerCount()));
+        txtCustomerId.setText(customer.genarateMemberId());
     }
 
     public void btnUpdateOnAction(ActionEvent actionEvent) {
@@ -221,6 +222,12 @@ public class CustomerManagementPageController implements Initializable {
     }
 
     public void btnDeleteOnAction(ActionEvent actionEvent) {
-
+        Stage stage = new Stage();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/customer/delete_customer_form.fxml"))));
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

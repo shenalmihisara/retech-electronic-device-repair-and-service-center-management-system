@@ -115,4 +115,30 @@ public class CustomerRepository {
 
         return customer != null;
     }
+
+    public boolean deleteCustomer(String id) {
+        Session session = HibernateUtill.getSession();
+
+        Transaction transaction = session.beginTransaction();
+
+        String HQL = "DELETE FROM CustomerEntity WHERE id = :id";
+
+        int row = session.createMutationQuery(HQL)
+                .setParameter("id", id)
+                .executeUpdate();
+        transaction.commit();
+
+        return row>0;
+    }
+
+    public CustomerEntity getDeleteCustomerDetails(String id) {
+        Session session = HibernateUtill.getSession();
+
+        String HQL = "FROM CustomerEntity WHERE id = :id";
+
+        return session.createQuery(HQL, CustomerEntity.class)
+                .setParameter("id", id)
+                .uniqueResult();
+
+    }
 }

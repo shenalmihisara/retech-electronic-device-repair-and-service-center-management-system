@@ -73,4 +73,22 @@ public class CustomerServiceImpl implements CustomerService {
         }
         return false;
     }
+
+    @Override
+    public CustomerDto getDeleteCustomerDetails(String id) {
+        CustomerEntity deleteCustomerDetails = customerRepository.getDeleteCustomerDetails(id);
+        CustomerDto customerDto = new CustomerDto(
+                deleteCustomerDetails.getId(),
+                deleteCustomerDetails.getName(),
+                deleteCustomerDetails.getEmail(),
+                deleteCustomerDetails.getPhoneNum(),
+                deleteCustomerDetails.getAddress()
+        );
+        return customerDto;
+    }
+
+    @Override
+    public boolean deleteCustomer(String id) {
+        return customerRepository.deleteCustomer(id);
+    }
 }

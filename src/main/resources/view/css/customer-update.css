@@ -58,7 +58,7 @@
 }
 
 /* ==============================
-   FORM CARDS
+   FORM CARD
 ============================== */
 
 .form-card {
@@ -81,10 +81,10 @@
 }
 
 /* ==============================
-   TEXT FIELDS
+   TEXT FIELD
 ============================== */
 
-.text-field {
+.input-field {
     -fx-background-color: #0B1930;
     -fx-text-fill: #FFFFFF;
     -fx-prompt-text-fill: #7185A3;
@@ -98,35 +98,9 @@
     -fx-padding: 0 12px;
 }
 
-.text-field:focused {
+.input-field:focused {
     -fx-border-color: #3B82F6;
     -fx-border-width: 1.5px;
-}
-
-/* ==============================
-   TEXT AREA
-============================== */
-
-.text-area {
-    -fx-background-color: #0B1930;
-    -fx-text-fill: #FFFFFF;
-    -fx-prompt-text-fill: #7185A3;
-
-    -fx-border-color: #304969;
-    -fx-border-radius: 7px;
-    -fx-background-radius: 7px;
-
-    -fx-font-size: 13px;
-    -fx-padding: 5px;
-}
-
-.text-area .content {
-    -fx-background-color: #0B1930;
-    -fx-background-radius: 7px;
-}
-
-.text-area:focused {
-    -fx-border-color: #3B82F6;
 }
 
 /* ==============================
@@ -140,19 +114,10 @@
 }
 
 /* ==============================
-   GRID PANE
+   GET DETAILS BUTTON
 ============================== */
 
-.grid-pane {
-    -fx-hgap: 15px;
-    -fx-vgap: 15px;
-}
-
-/* ==============================
-   UPDATE BUTTON
-============================== */
-
-.update-button {
+.get-details-button {
     -fx-background-color: #2563EB;
     -fx-text-fill: #FFFFFF;
 
@@ -165,11 +130,11 @@
     -fx-cursor: hand;
 }
 
-.update-button:hover {
+.get-details-button:hover {
     -fx-background-color: #1D4ED8;
 }
 
-.update-button:pressed {
+.get-details-button:pressed {
     -fx-background-color: #1E40AF;
 }
 
@@ -196,4 +161,34 @@
 
 .cancel-button:pressed {
     -fx-background-color: #1E3354;
+}
+
+/* ==============================
+   DELETE BUTTON
+============================== */
+
+.delete-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.delete-button:pressed {
+    -fx-background-color: #991B1B;
+}
+
+.delete-button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
 }
