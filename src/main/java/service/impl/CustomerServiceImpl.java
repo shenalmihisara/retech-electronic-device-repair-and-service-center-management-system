@@ -91,4 +91,23 @@ public class CustomerServiceImpl implements CustomerService {
     public boolean deleteCustomer(String id) {
         return customerRepository.deleteCustomer(id);
     }
+
+    @Override
+    public List<CustomerDto> search(String searchText) {
+        List<CustomerEntity> search = customerRepository.search(searchText);
+        List<CustomerDto> customerDtoList = new ArrayList<>();
+
+        for (CustomerEntity customer : search){
+            CustomerDto customerDto = new CustomerDto();
+
+            customerDto.setId(customer.getId());
+            customerDto.setName(customer.getName());
+            customerDto.setEmail(customer.getEmail());
+            customerDto.setPhoneNum(customer.getPhoneNum());
+            customerDto.setAddress(customer.getAddress());
+
+            customerDtoList.add(customerDto);
+        }
+        return customerDtoList;
+    }
 }

@@ -131,7 +131,7 @@
                         <!-- ADDRESS -->
                         <VBox spacing="7">
 
-                            <Label styleClass="field-label" text="Address" />
+                            <Label text="Address" />
 
                             <TextArea fx:id="txtAddress" prefHeight="80" promptText="Enter customer address" styleClass="input-field" wrapText="true" />
 

@@ -22,4 +22,6 @@ public interface CustomerService {
     CustomerDto getDeleteCustomerDetails(String id);
 
     boolean deleteCustomer(String id);
+
+    List<CustomerDto> search(String searchText);
 }

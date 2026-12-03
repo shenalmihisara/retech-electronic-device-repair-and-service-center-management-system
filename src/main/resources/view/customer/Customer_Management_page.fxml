@@ -259,7 +259,7 @@
 
                             <TextField fx:id="txtSearch" prefWidth="250" promptText="Search ID, name or phone..." styleClass="search-field" />
 
-                            <Button styleClass="primary-button" text="Search" />
+                            <Button fx:id="btnSearch" onAction="#btnSearchOnAction" styleClass="primary-button" text="Search" />
                      <Button fx:id="btnRefresh" onAction="#btnRefreshOnAction" styleClass="secondary-button" text="↻  Refresh" />
 
                         </HBox>

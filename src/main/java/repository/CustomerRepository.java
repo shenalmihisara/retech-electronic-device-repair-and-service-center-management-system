@@ -141,4 +141,18 @@ public class CustomerRepository {
                 .uniqueResult();
 
     }
+
+    public List<CustomerEntity> search(String searchText) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("FROM CustomerEntity c WHERE " +
+                        "CAST(c.id AS string) LIKE :search OR " +
+                        "LOWER(c.name) LIKE :search OR " +
+                        "LOWER(c.email) LIKE :search OR " +
+                        "CAST(c.phoneNum AS string) LIKE :search OR " +
+                        "LOWER(c.address) LIKE :search", CustomerEntity.class)
+                .setParameter("search", "%" + searchText.toLowerCase() + "%")
+                .getResultList();
+
+    }
 }

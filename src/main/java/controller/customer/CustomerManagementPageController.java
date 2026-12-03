@@ -16,6 +16,7 @@ import service.impl.CustomerServiceImpl;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class CustomerManagementPageController implements Initializable {
@@ -229,5 +230,11 @@ public class CustomerManagementPageController implements Initializable {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void btnSearchOnAction(ActionEvent actionEvent) {
+        List<CustomerDto> searchCustomer = customer.search(txtSearch.getText().trim());
+
+        tblCustomers.setItems(FXCollections.observableList(searchCustomer));
     }
 }
