@@ -141,6 +141,14 @@ public class CustomerManagementPageController implements Initializable {
         SceanManager.switchPage("/view/spareParts/spare_parts_management_page.fxml");
     }
 
+
+    public void btnClearOnAction(ActionEvent actionEvent) {
+        txtFullName.clear();
+        txtEmail.clear();
+        txtAddress.clear();
+        txtPhone.clear();
+    }
+
     public void btnAddCustomerOnAction(ActionEvent actionEvent) {
 
         CustomerDto customerDto = new CustomerDto();
@@ -188,7 +196,13 @@ public class CustomerManagementPageController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        txtCustomerId.setEditable(false);
         txtCustomerId.setText(customer.genarateMemberId());
+        loadCustomer();
+        lblCustomerCount.setText("Customer count : " + String.valueOf(customer.customerCount()));
+    }
+
+    public void btnRefreshOnAction(ActionEvent actionEvent) {
         loadCustomer();
         lblCustomerCount.setText("Customer count : " + String.valueOf(customer.customerCount()));
     }

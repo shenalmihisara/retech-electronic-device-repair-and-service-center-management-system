@@ -237,7 +237,7 @@
 
                             <Button fx:id="btnDelete" styleClass="delete-button" text="Delete" />
 
-                            <Button fx:id="btnClear" styleClass="clear-button" text="Clear" />
+                            <Button fx:id="btnClear" onAction="#btnClearOnAction" styleClass="clear-button" text="Clear" />
 
                         </HBox>
 
@@ -260,6 +260,7 @@
                             <TextField fx:id="txtSearch" prefWidth="250" promptText="Search ID, name or phone..." styleClass="search-field" />
 
                             <Button styleClass="primary-button" text="Search" />
+                     <Button fx:id="btnRefresh" onAction="#btnRefreshOnAction" styleClass="secondary-button" text="↻  Refresh" />
 
                         </HBox>
 
