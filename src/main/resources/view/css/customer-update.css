@@ -1,0 +1,199 @@
+
+/* ==============================
+   ROOT
+============================== */
+
+.root {
+    -fx-background-color: #0B1930;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ==============================
+   SCROLL PANE
+============================== */
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: #0B1930;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #0B1930;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: #0B1930;
+    -fx-pref-width: 8px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #304969;
+    -fx-background-radius: 10px;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #132744;
+}
+
+/* ==============================
+   HEADINGS
+============================== */
+
+.heading {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #91A4C0;
+}
+
+.section-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ==============================
+   FORM CARDS
+============================== */
+
+.form-card {
+    -fx-background-color: #132744;
+    -fx-background-radius: 14px;
+    -fx-border-color: #263E60;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-padding: 24px;
+}
+
+/* ==============================
+   FIELD LABELS
+============================== */
+
+.field-label {
+    -fx-text-fill: #C6D5EA;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ==============================
+   TEXT FIELDS
+============================== */
+
+.text-field {
+    -fx-background-color: #0B1930;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #7185A3;
+
+    -fx-border-color: #304969;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+
+    -fx-font-size: 13px;
+    -fx-pref-height: 40px;
+    -fx-padding: 0 12px;
+}
+
+.text-field:focused {
+    -fx-border-color: #3B82F6;
+    -fx-border-width: 1.5px;
+}
+
+/* ==============================
+   TEXT AREA
+============================== */
+
+.text-area {
+    -fx-background-color: #0B1930;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #7185A3;
+
+    -fx-border-color: #304969;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+
+    -fx-font-size: 13px;
+    -fx-padding: 5px;
+}
+
+.text-area .content {
+    -fx-background-color: #0B1930;
+    -fx-background-radius: 7px;
+}
+
+.text-area:focused {
+    -fx-border-color: #3B82F6;
+}
+
+/* ==============================
+   CUSTOMER DETAIL LABELS
+============================== */
+
+.detail-value {
+    -fx-font-size: 13px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: normal;
+}
+
+/* ==============================
+   GRID PANE
+============================== */
+
+.grid-pane {
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+}
+
+/* ==============================
+   UPDATE BUTTON
+============================== */
+
+.update-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.update-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.update-button:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+/* ==============================
+   CANCEL BUTTON
+============================== */
+
+.cancel-button {
+    -fx-background-color: #263E60;
+    -fx-text-fill: #D6E3F5;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #344F73;
+}
+
+.cancel-button:pressed {
+    -fx-background-color: #1E3354;
+}
