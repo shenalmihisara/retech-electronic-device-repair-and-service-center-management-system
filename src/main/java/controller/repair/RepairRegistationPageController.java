@@ -1,16 +1,40 @@
 package controller.repair;
 
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
+import model.dto.RepairDto;
+import model.entity.CustomerEntity;
 import scean.SceanManager;
+import service.RepairService;
+import service.impl.RepairServiceImpl;
 
-public class RepairRegistationPageController {
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+public class RepairRegistationPageController implements Initializable {
+
+    RepairService service = new RepairServiceImpl();
+
+    @FXML
+    public ComboBox<?> cmbSpareParts;
+
+    @FXML
+    public Button btnAddSparePart;
+
+    @FXML
+    public Label lblSparePartsCount;
+
+    @FXML
+    public VBox sparePartsList;
+
+    @FXML
+    public Label lblSpareParts;
 
     @FXML
     private Button btnClear;
@@ -46,7 +70,7 @@ public class RepairRegistationPageController {
     private Button btnSpearParts;
 
     @FXML
-    private ComboBox<?> cmbCustomer;
+    private ComboBox<String> cmbCustomer;
 
     @FXML
     private ComboBox<?> cmbDeviceType;
@@ -122,7 +146,43 @@ public class RepairRegistationPageController {
 
     @FXML
     void btnRegisterRepairOnAction(ActionEvent event) {
+        RepairDto repairDto = new RepairDto();
 
+        repairDto.setId(txtRepairId.getText());
+        repairDto.setCustomer(String.valueOf(cmbCustomer.getValue()));
+        repairDto.setDeviceType(String.valueOf(cmbDeviceType.getValue()));
+        repairDto.setBrand(txtBrand.getText());
+        repairDto.setDeviceModel(txtModel.getText());
+        repairDto.setSerialNo(txtSerialNumber.getText());
+        repairDto.setFault(txtReportedFault.getText());
+        repairDto.setSpareParts(lblSpareParts.getText());
+        repairDto.setReceivedDate(String.valueOf(dpReceivedDate.getValue()));
+        repairDto.setAssignedTechnion(String.valueOf(dpEstimatedDate.getValue()));
+        repairDto.setAssignedTechnion(String.valueOf(cmbTechnician.getValue()));
+        repairDto.setServiceCharge(txtServiceCharge.getText());
+
+        if (txtRepairId.getText() == null || txtRepairId.getText().trim().isEmpty() ||
+            cmbCustomer.getValue().equals(null) ||
+            cmbDeviceType.getValue().equals(null) ||
+            txtBrand.getText() == null ||  txtBrand.getText().trim().isEmpty() ||
+            txtModel.getText() == null || txtModel.getText().trim().isEmpty() ||
+            txtSerialNumber.getText() == null || txtModel.getText().trim().isEmpty() ||
+            txtReportedFault.getText() == null || txtReportedFault.getText().trim().isEmpty() ||
+            lblSpareParts.getText() == null || lblSpareParts.getText().trim().isEmpty() ||
+            dpEstimatedDate.getValue().equals(null) ||
+            cmbTechnician.getValue().equals(null) ||
+            txtServiceCharge.getText() == null || txtServiceCharge.getText().trim().isEmpty()
+        ){
+            new Alert(Alert.AlertType.ERROR,"Fill all requird fields").show();
+        }
+
+        boolean registeredRepairs = service.registerRepairs(repairDto);
+
+        if (registeredRepairs){
+            new Alert(Alert.AlertType.INFORMATION,"Successfully added repairs").show();
+        } else {
+            new Alert(Alert.AlertType.ERROR,"failed to add customer").show();
+        }
     }
 
     @FXML
@@ -140,4 +200,77 @@ public class RepairRegistationPageController {
         SceanManager.switchPage("/view/spareParts/spare_parts_management_page.fxml");
     }
 
+    public void btnAddSparePartOnAction(ActionEvent actionEvent) {
+
+    }
+
+    private boolean selectingCustomer = false;
+    private final PauseTransition searchDelay = new PauseTransition(Duration.millis(300));
+
+    public void cmbCustomerOnAction(ActionEvent actionEvent) {
+
+        String selected = cmbCustomer.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            return;
+        }
+
+        selectingCustomer = true;
+
+        try {
+            searchDelay.stop();
+
+            cmbCustomer.getEditor().setText(selected);
+
+            cmbCustomer.hide();
+
+        } finally {
+            selectingCustomer = false;
+        }
+
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        txtRepairId.setText(service.genarateRepairId());
+
+        cmbCustomer.setEditable(true);
+        cmbCustomer.getEditor().textProperty().addListener(
+                (observable, oldValue, newValue) -> {
+
+                    if (selectingCustomer) {
+                        return;
+                    }
+                    searchDelay.stop();
+
+                    if (newValue == null || newValue.trim().isEmpty()) {
+                        cmbCustomer.hide();
+                        cmbCustomer.getItems().clear();
+                        return;
+                    }
+
+                    String keyword = newValue.trim();
+
+                    searchDelay.setOnFinished(event -> {
+                        List<String> customers =
+                                service.searchCustomer(keyword);
+
+                        if (!selectingCustomer &&
+                                cmbCustomer.getEditor().getText()
+                                        .trim().equals(keyword)) {
+
+                            cmbCustomer.getItems().setAll(customers);
+
+                            if (!customers.isEmpty()) {
+                                cmbCustomer.show();
+                            } else {
+                                cmbCustomer.hide();
+                            }
+                        }
+                    });
+
+                    searchDelay.playFromStart();
+                }
+        );
+    }
 }

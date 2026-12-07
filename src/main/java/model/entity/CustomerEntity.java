@@ -2,6 +2,8 @@ package model.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "customer")
 public class CustomerEntity {
@@ -12,6 +14,20 @@ public class CustomerEntity {
     private String email;
     private Integer phoneNum;
     private String address;
+
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate(){
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    protected void onUpdate(){
+        updatedAt = LocalDateTime.now();
+    }
 
     public String getId() {
         return id;
@@ -53,12 +69,30 @@ public class CustomerEntity {
         this.address = address;
     }
 
-    public CustomerEntity(String id, String name, String email, Integer phoneNum, String address) {
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public CustomerEntity(String id, String name, String email, Integer phoneNum, String address, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.phoneNum = phoneNum;
         this.address = address;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     public CustomerEntity() {
@@ -72,6 +106,8 @@ public class CustomerEntity {
                 ", email='" + email + '\'' +
                 ", phoneNum=" + phoneNum +
                 ", address='" + address + '\'' +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
                 '}';
     }
 }

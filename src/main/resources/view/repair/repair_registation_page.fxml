@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -18,10 +19,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../css/repairRegistationPage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repair.RepairRegistationPageController">
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" stylesheets="@../css/repairRegistationPage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repair.RepairRegistationPageController">
 
-    <!-- ================= SIDEBAR ================= -->
-
+    <!-- SIDEBAR -->
     <left>
         <VBox minWidth="220.0" prefWidth="245.0" spacing="25.0" styleClass="sidebar">
 
@@ -30,33 +30,21 @@
             </padding>
 
             <!-- LOGO -->
-
             <VBox spacing="5.0">
-
                 <HBox alignment="CENTER_LEFT" spacing="12.0">
-
                     <StackPane prefHeight="42.0" prefWidth="42.0" styleClass="logo-box">
-
                         <Label styleClass="logo-text" text="R" />
-
                     </StackPane>
 
                     <VBox spacing="2.0">
-
                         <Label styleClass="brand-name" text="ReTech" />
-
                         <Label styleClass="brand-subtitle" text="SERVICE MANAGEMENT" />
-
                     </VBox>
-
                 </HBox>
-
             </VBox>
 
             <!-- MAIN MENU -->
-
             <VBox spacing="8.0">
-
                 <Label styleClass="menu-heading" text="MAIN MENU" />
 
                 <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#btnDashboardOnAction" styleClass="nav-button" text="▦   Dashboard" />
@@ -70,42 +58,32 @@
                 <Button fx:id="btnSpearParts" maxWidth="Infinity" onAction="#btnSpearPartsOnAction" styleClass="nav-button" text="♟   Spare Parts" />
 
                 <Button fx:id="btnPayment" maxWidth="Infinity" onAction="#btnPaymentOnAction" styleClass="nav-button" text="💲   Payment" />
-
             </VBox>
 
             <!-- MANAGEMENT -->
-
             <VBox spacing="8.0">
-
                 <Label styleClass="menu-heading" text="MANAGEMENT" />
 
                 <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#btnHistoryOnAction" styleClass="nav-button" text="⌛   History" />
 
                 <Button fx:id="btnReports" maxWidth="Infinity" onAction="#btnReportsOnAction" styleClass="nav-button" text="📝   Reports" />
-
             </VBox>
 
             <Region VBox.vgrow="ALWAYS" />
 
             <!-- LOGOUT -->
-
             <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#btnLogoutOnAction" styleClass="logout-button" text="⇥   Logout" />
 
             <VBox spacing="4.0" styleClass="sidebar-footer">
-
                 <Label styleClass="footer-title" text="ReTech Management System" />
-
                 <Label styleClass="footer-subtitle" text="Version 1.0.0" />
-
             </VBox>
 
         </VBox>
     </left>
 
-    <!-- ================= CENTER CONTENT ================= -->
-
+    <!-- CENTER CONTENT -->
     <center>
-
         <ScrollPane fitToHeight="false" fitToWidth="true" pannable="true" styleClass="content-scroll">
 
             <VBox spacing="24.0" styleClass="content-area">
@@ -115,15 +93,11 @@
                 </padding>
 
                 <!-- TOP BAR -->
-
                 <HBox alignment="CENTER_LEFT" spacing="18.0">
 
                     <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-
                         <Label styleClass="page-title" text="Repair Registration" />
-
                         <Label styleClass="page-subtitle" text="Register new device repairs and assign technicians." />
-
                     </VBox>
 
                     <TextField prefWidth="190.0" promptText="Search..." styleClass="search-field" />
@@ -135,37 +109,25 @@
                     <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="profile-box">
 
                         <StackPane styleClass="profile-avatar">
-
                             <Circle fill="#2563EB" radius="17.0" />
-
                             <Label text="A" textFill="WHITE" />
-
                         </StackPane>
 
                         <VBox spacing="3.0">
-
                             <Label styleClass="profile-name" text="Admin" />
-
                             <Label styleClass="profile-role" text="Administrator" />
-
                         </VBox>
-
                     </HBox>
 
                 </HBox>
 
                 <!-- PAGE HEADING -->
-
                 <VBox spacing="6.0">
-
                     <Label styleClass="section-title" text="New Repair Registration" />
-
                     <Label styleClass="page-subtitle" text="Enter customer and device information to create a new repair request." />
-
                 </VBox>
 
                 <!-- REPAIR REGISTRATION FORM -->
-
                 <VBox spacing="20.0" styleClass="panel">
 
                     <padding>
@@ -173,23 +135,16 @@
                     </padding>
 
                     <!-- FORM HEADER -->
-
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-
                         <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-
                             <Label styleClass="section-title" text="Repair Information" />
-
                             <Label styleClass="page-subtitle" text="Complete all required repair information." />
-
                         </VBox>
 
                         <Label styleClass="section-tag" text="NEW REPAIR" />
-
                     </HBox>
 
                     <!-- CUSTOMER INFORMATION -->
-
                     <VBox spacing="15.0">
 
                         <Label styleClass="section-title" text="Customer Information" />
@@ -201,31 +156,35 @@
                                 <ColumnConstraints percentWidth="50.0" />
                             </columnConstraints>
 
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+
+                            <!-- REPAIR ID -->
                             <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
 
                                 <Label styleClass="field-label" text="Repair ID" />
 
                                 <TextField fx:id="txtRepairId" editable="false" promptText="Auto-generated repair ID" styleClass="input-field" />
-
                             </VBox>
 
+                            <!-- SEARCH CUSTOMER -->
                             <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
 
                                 <Label styleClass="field-label" text="Select Customer *" />
 
-                                <ComboBox fx:id="cmbCustomer" maxWidth="Infinity" promptText="Select existing customer" styleClass="input-field" />
+                                <ComboBox fx:id="cmbCustomer" editable="true" maxWidth="Infinity" onAction="#cmbCustomerOnAction" promptText="Search customer...">
+                           <styleClass>
+                              <String fx:value="combo-box" />
+                              <String fx:value="combo-box-popup" />
+                           </styleClass></ComboBox>
 
                             </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                     </rowConstraints>
 
                         </GridPane>
-
                     </VBox>
 
                     <!-- DEVICE INFORMATION -->
-
                     <VBox spacing="15.0">
 
                         <Label styleClass="section-title" text="Device Information" />
@@ -237,12 +196,16 @@
                                 <ColumnConstraints percentWidth="50.0" />
                             </columnConstraints>
 
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+
                             <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
 
                                 <Label styleClass="field-label" text="Device Type *" />
 
                                 <ComboBox fx:id="cmbDeviceType" maxWidth="Infinity" promptText="Select device type" styleClass="input-field" />
-
                             </VBox>
 
                             <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
@@ -250,7 +213,6 @@
                                 <Label styleClass="field-label" text="Brand *" />
 
                                 <TextField fx:id="txtBrand" promptText="Enter device brand" styleClass="input-field" />
-
                             </VBox>
 
                             <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
@@ -258,7 +220,6 @@
                                 <Label styleClass="field-label" text="Device Model *" />
 
                                 <TextField fx:id="txtModel" promptText="Enter device model" styleClass="input-field" />
-
                             </VBox>
 
                             <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
@@ -266,19 +227,12 @@
                                 <Label styleClass="field-label" text="Serial Number" />
 
                                 <TextField fx:id="txtSerialNumber" promptText="Enter serial number (optional)" styleClass="input-field" />
-
                             </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
 
                         </GridPane>
-
                     </VBox>
 
                     <!-- REPORTED FAULT -->
-
                     <VBox spacing="10.0">
 
                         <Label styleClass="section-title" text="Reported Fault" />
@@ -286,11 +240,41 @@
                         <Label styleClass="page-subtitle" text="Describe the issue reported by the customer." />
 
                         <TextArea fx:id="txtReportedFault" prefHeight="110.0" prefRowCount="4" promptText="Enter the reported device problem..." styleClass="input-field" wrapText="true" />
+                    </VBox>
+
+                    <!-- WANTED SPARE PARTS -->
+                    <VBox spacing="12.0">
+
+                        <Label styleClass="section-title" text="Wanted Spare Parts" />
+
+                        <Label styleClass="page-subtitle" text="Select spare parts required for this repair." />
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+                            <ComboBox fx:id="cmbSpareParts" maxWidth="Infinity" prefHeight="35.0" promptText="Select spare part" styleClass="spare-parts-combo" HBox.hgrow="ALWAYS" />
+
+                            <Button fx:id="btnAddSparePart" onAction="#btnAddSparePartOnAction" prefHeight="38.0" styleClass="primary-button" text="+ Add" />
+                        </HBox>
+
+                        <!-- SELECTED SPARE PARTS -->
+                        <VBox spacing="10.0" styleClass="spare-parts-container">
+
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label styleClass="field-label" text="Selected Spare Parts" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label fx:id="lblSparePartsCount" styleClass="spare-parts-count" text="0 items" />
+                            </HBox>
+
+                            <VBox fx:id="sparePartsList" spacing="8.0" />
+
+                            <Label fx:id="lblSpareParts" styleClass="empty-spare-parts" text="No spare parts selected yet." />
+                        </VBox>
 
                     </VBox>
 
                     <!-- REPAIR SCHEDULE AND ASSIGNMENT -->
-
                     <VBox spacing="15.0">
 
                         <Label styleClass="section-title" text="Repair Schedule &amp; Assignment" />
@@ -302,72 +286,78 @@
                                 <ColumnConstraints percentWidth="50.0" />
                             </columnConstraints>
 
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+
+                            <!-- RECEIVED DATE -->
                             <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
 
                                 <Label styleClass="field-label" text="Received Date *" />
 
-                                <DatePicker fx:id="dpReceivedDate" maxWidth="Infinity" promptText="Select received date" styleClass="input-field" />
-
+                                <DatePicker fx:id="dpReceivedDate" maxWidth="Infinity" promptText="Select received date">
+                                    <styleClass>
+                                        <String fx:value="date-picker" />
+                                        <String fx:value="date-picker-popup" />
+                                        <String fx:value="day-cell" />
+                                    </styleClass>
+                                </DatePicker>
                             </VBox>
 
+                            <!-- ESTIMATED DATE -->
                             <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
 
                                 <Label styleClass="field-label" text="Estimated Completion Date *" />
 
-                                <DatePicker fx:id="dpEstimatedDate" maxWidth="Infinity" promptText="Select estimated date" styleClass="input-field" />
-
+                                <DatePicker fx:id="dpEstimatedDate" maxWidth="Infinity" promptText="Select estimated date">
+                                    <styleClass>
+                                        <String fx:value="date-picker" />
+                                        <String fx:value="date-picker-popup" />
+                                        <String fx:value="day-cell" />
+                                    </styleClass>
+                                </DatePicker>
                             </VBox>
 
+                            <!-- TECHNICIAN -->
                             <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
 
                                 <Label styleClass="field-label" text="Assigned Technician *" />
 
                                 <ComboBox fx:id="cmbTechnician" maxWidth="Infinity" promptText="Select technician" styleClass="input-field" />
-
                             </VBox>
 
+                            <!-- SERVICE CHARGE -->
                             <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
 
                                 <Label styleClass="field-label" text="Estimated Service Charge (LKR)" />
 
                                 <TextField fx:id="txtServiceCharge" promptText="Enter estimated charge" styleClass="input-field" />
-
                             </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
 
                         </GridPane>
-
                     </VBox>
 
                     <!-- INITIAL REPAIR STATUS -->
-
                     <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="status-container">
 
                         <Label styleClass="field-label" text="Initial Repair Status" />
 
                         <Label fx:id="lblRepairStatus" styleClass="status-received" text="Received" />
-
                     </HBox>
 
                     <!-- FORM BUTTONS -->
-
                     <HBox alignment="CENTER_RIGHT" spacing="12.0">
 
                         <Button fx:id="btnClear" onAction="#btnClearOnAction" styleClass="clear-button" text="Clear" />
 
                         <Button fx:id="btnRegisterRepair" onAction="#btnRegisterRepairOnAction" styleClass="primary-button" text="Register Repair" />
-
                     </HBox>
 
                 </VBox>
 
             </VBox>
-
         </ScrollPane>
-
     </center>
 
 </BorderPane>
