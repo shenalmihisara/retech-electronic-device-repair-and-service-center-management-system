@@ -10,4 +10,6 @@ public interface RepairService {
     String genarateRepairId();
 
     List<String> searchCustomer(String newValue);
+
+    List<String> searchSpareParts(String keyword);
 }

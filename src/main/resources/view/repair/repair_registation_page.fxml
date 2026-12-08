@@ -251,7 +251,7 @@
 
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
 
-                            <ComboBox fx:id="cmbSpareParts" maxWidth="Infinity" prefHeight="35.0" promptText="Select spare part" styleClass="spare-parts-combo" HBox.hgrow="ALWAYS" />
+                            <ComboBox fx:id="cmbSpareParts" maxWidth="Infinity" onAction="#cmbSparePartsOnAction" prefHeight="35.0" promptText="Select spare part" styleClass="spare-parts-combo" HBox.hgrow="ALWAYS" />
 
                             <Button fx:id="btnAddSparePart" onAction="#btnAddSparePartOnAction" prefHeight="38.0" styleClass="primary-button" text="+ Add" />
                         </HBox>

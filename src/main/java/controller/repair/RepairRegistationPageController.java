@@ -22,7 +22,7 @@ public class RepairRegistationPageController implements Initializable {
     RepairService service = new RepairServiceImpl();
 
     @FXML
-    public ComboBox<?> cmbSpareParts;
+    public ComboBox<String> cmbSpareParts;
 
     @FXML
     public Button btnAddSparePart;
@@ -73,10 +73,10 @@ public class RepairRegistationPageController implements Initializable {
     private ComboBox<String> cmbCustomer;
 
     @FXML
-    private ComboBox<?> cmbDeviceType;
+    private ComboBox<String> cmbDeviceType;
 
     @FXML
-    private ComboBox<?> cmbTechnician;
+    private ComboBox<String> cmbTechnician;
 
     @FXML
     private DatePicker dpEstimatedDate;
@@ -207,6 +207,9 @@ public class RepairRegistationPageController implements Initializable {
     private boolean selectingCustomer = false;
     private final PauseTransition searchDelay = new PauseTransition(Duration.millis(300));
 
+    private boolean selectingSpareParts = false;
+
+
     public void cmbCustomerOnAction(ActionEvent actionEvent) {
 
         String selected = cmbCustomer.getSelectionModel().getSelectedItem();
@@ -237,7 +240,6 @@ public class RepairRegistationPageController implements Initializable {
         cmbCustomer.setEditable(true);
         cmbCustomer.getEditor().textProperty().addListener(
                 (observable, oldValue, newValue) -> {
-
                     if (selectingCustomer) {
                         return;
                     }
@@ -272,5 +274,68 @@ public class RepairRegistationPageController implements Initializable {
                     searchDelay.playFromStart();
                 }
         );
+
+        cmbDeviceType.getItems().addAll("Laptop",
+                "Desktop PC",
+                "Mobile Phone",
+                "Tablet",
+                "Printer",
+                "Monitor",
+                "Other"
+        );
+
+        cmbSpareParts.setEditable(true);
+        cmbSpareParts.getEditor().textProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    if (selectingSpareParts){
+                        return;
+                    }
+                    searchDelay.stop();
+
+                    if (newValue == null || newValue.trim().isEmpty()){
+                        cmbSpareParts.hide();
+                        cmbSpareParts.getItems().clear();
+                        return;
+                    }
+
+                    String Keyword = newValue.trim();
+                    searchDelay.setOnFinished(event ->{
+                        List<String> spareParts = service.searchSpareParts(Keyword);
+
+                        if (!selectingSpareParts &&
+                                cmbSpareParts.getEditor().getText()
+                                        .trim().equals(Keyword)) {
+                            cmbSpareParts.getItems().setAll(spareParts);
+
+                            if (!spareParts.isEmpty()) {
+                                cmbSpareParts.show();
+                            } else {
+                                cmbSpareParts.hide();
+                            }
+                        }
+                    });
+
+                    searchDelay.playFromStart();
+                }
+        );
+    }
+
+    public void cmbSparePartsOnAction(ActionEvent actionEvent) {
+        String selected = cmbSpareParts.getSelectionModel().getSelectedItem();
+
+        if (selected == null){
+            return;
+        }
+
+        selectingSpareParts = true;
+
+        try {
+            searchDelay.stop();
+
+            cmbSpareParts.getEditor().setText(selected);
+            cmbSpareParts.hide();
+        }finally {
+            selectingCustomer = false;
+        }
     }
 }
