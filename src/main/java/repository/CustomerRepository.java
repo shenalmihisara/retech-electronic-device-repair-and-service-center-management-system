@@ -155,4 +155,14 @@ public class CustomerRepository {
                 .getResultList();
 
     }
+
+    public List<String> searchCustomer(String name) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT c.name FROM CustomerEntity c WHERE LOWER(c.name) LIKE :name",
+                        String.class)
+                .setParameter("name", "%" + name.toLowerCase() + "%")
+                .getResultList();
+
+    }
 }
