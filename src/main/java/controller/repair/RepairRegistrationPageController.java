@@ -4,37 +4,34 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.util.Duration;
 import model.dto.RepairDto;
-import model.entity.CustomerEntity;
 import scean.SceanManager;
 import service.RepairService;
 import service.impl.RepairServiceImpl;
 
 import java.net.URL;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 
-public class RepairRegistationPageController implements Initializable {
+public class RepairRegistrationPageController implements Initializable {
+
+    private boolean selectingCustomer = false;
+    private boolean selectingSpareParts = false;
+    private final PauseTransition customerSearchDelay = new PauseTransition(Duration.millis(300));
+    private final PauseTransition sparePartsSearchDelay = new PauseTransition(Duration.millis(300));
+    private final Set<String> selectedSpareParts = new HashSet<>();
 
     RepairService service = new RepairServiceImpl();
 
     @FXML
-    public ComboBox<String> cmbSpareParts;
-
-    @FXML
-    public Button btnAddSparePart;
-
-    @FXML
-    public Label lblSparePartsCount;
-
-    @FXML
-    public VBox sparePartsList;
-
-    @FXML
-    public Label lblSpareParts;
+    private Button btnAddSparePart;
 
     @FXML
     private Button btnClear;
@@ -76,6 +73,9 @@ public class RepairRegistationPageController implements Initializable {
     private ComboBox<String> cmbDeviceType;
 
     @FXML
+    private ComboBox<String> cmbSpareParts;
+
+    @FXML
     private ComboBox<String> cmbTechnician;
 
     @FXML
@@ -86,6 +86,12 @@ public class RepairRegistationPageController implements Initializable {
 
     @FXML
     private Label lblRepairStatus;
+
+    @FXML
+    private Label lblSparePartsCount;
+
+    @FXML
+    private FlowPane lstSparePart;
 
     @FXML
     private TextField txtBrand;
@@ -107,6 +113,26 @@ public class RepairRegistationPageController implements Initializable {
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+
+        cmbCustomer.getSelectionModel().clearSelection();
+        cmbCustomer.getEditor().clear();
+
+        cmbDeviceType.getSelectionModel().clearSelection();
+        txtBrand.clear();
+        txtModel.clear();
+        txtSerialNumber.clear();
+        txtReportedFault.clear();
+        cmbSpareParts.getSelectionModel().clearSelection();
+        lblSparePartsCount.setText(null);
+
+        selectedSpareParts.clear();
+        lstSparePart.getChildren().clear();
+
+        dpReceivedDate.setValue(null);
+        dpEstimatedDate.setValue(null);
+        cmbTechnician.getSelectionModel().clearSelection();
+        txtServiceCharge.clear();
+
     }
 
     @FXML
@@ -155,33 +181,33 @@ public class RepairRegistationPageController implements Initializable {
         repairDto.setDeviceModel(txtModel.getText());
         repairDto.setSerialNo(txtSerialNumber.getText());
         repairDto.setFault(txtReportedFault.getText());
-        repairDto.setSpareParts(lblSpareParts.getText());
+//        repairDto.setSpareParts(String.valueOf(lstSparePart.()));
         repairDto.setReceivedDate(String.valueOf(dpReceivedDate.getValue()));
         repairDto.setAssignedTechnion(String.valueOf(dpEstimatedDate.getValue()));
         repairDto.setAssignedTechnion(String.valueOf(cmbTechnician.getValue()));
         repairDto.setServiceCharge(txtServiceCharge.getText());
 
         if (txtRepairId.getText() == null || txtRepairId.getText().trim().isEmpty() ||
-            cmbCustomer.getValue().equals(null) ||
-            cmbDeviceType.getValue().equals(null) ||
-            txtBrand.getText() == null ||  txtBrand.getText().trim().isEmpty() ||
-            txtModel.getText() == null || txtModel.getText().trim().isEmpty() ||
-            txtSerialNumber.getText() == null || txtModel.getText().trim().isEmpty() ||
-            txtReportedFault.getText() == null || txtReportedFault.getText().trim().isEmpty() ||
-            lblSpareParts.getText() == null || lblSpareParts.getText().trim().isEmpty() ||
-            dpEstimatedDate.getValue().equals(null) ||
-            cmbTechnician.getValue().equals(null) ||
-            txtServiceCharge.getText() == null || txtServiceCharge.getText().trim().isEmpty()
-        ){
-            new Alert(Alert.AlertType.ERROR,"Fill all requird fields").show();
+                cmbCustomer.getValue().equals(null) ||
+                cmbDeviceType.getValue().equals(null) ||
+                txtBrand.getText() == null || txtBrand.getText().trim().isEmpty() ||
+                txtModel.getText() == null || txtModel.getText().trim().isEmpty() ||
+                txtSerialNumber.getText() == null || txtModel.getText().trim().isEmpty() ||
+                txtReportedFault.getText() == null || txtReportedFault.getText().trim().isEmpty() ||
+//            lstSpareParts.getItems() == null ||
+                dpEstimatedDate.getValue().equals(null) ||
+                cmbTechnician.getValue().equals(null) ||
+                txtServiceCharge.getText() == null || txtServiceCharge.getText().trim().isEmpty()
+        ) {
+            new Alert(Alert.AlertType.ERROR, "Fill all requird fields").show();
         }
 
         boolean registeredRepairs = service.registerRepairs(repairDto);
 
-        if (registeredRepairs){
-            new Alert(Alert.AlertType.INFORMATION,"Successfully added repairs").show();
+        if (registeredRepairs) {
+            new Alert(Alert.AlertType.INFORMATION, "Successfully added repairs").show();
         } else {
-            new Alert(Alert.AlertType.ERROR,"failed to add customer").show();
+            new Alert(Alert.AlertType.ERROR, "failed to add customer").show();
         }
     }
 
@@ -192,7 +218,7 @@ public class RepairRegistationPageController implements Initializable {
 
     @FXML
     void btnReportsOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/report/report_page.fxml");
     }
 
     @FXML
@@ -201,15 +227,55 @@ public class RepairRegistationPageController implements Initializable {
     }
 
     public void btnAddSparePartOnAction(ActionEvent actionEvent) {
+        String sparePartsValue = cmbSpareParts.getValue();
 
+        if (sparePartsValue == null || sparePartsValue.isBlank()) {
+            new Alert(Alert.AlertType.WARNING, "Pleas select a spare parts");
+            return;
+        }
+        if (selectedSpareParts.contains(sparePartsValue)) {
+            new Alert(Alert.AlertType.WARNING, "this spare part is already added");
+            return;
+        }
+
+        selectedSpareParts.add(sparePartsValue);
+        addSpearpartChip(sparePartsValue);
+
+        cmbSpareParts.getSelectionModel().clearSelection();
+        cmbSpareParts.getEditor().clear();
+
+        updateSparePartsCount();
     }
 
-    private boolean selectingCustomer = false;
-    private final PauseTransition searchDelay = new PauseTransition(Duration.millis(300));
+    private void addSpearpartChip(String sparePartsValue) {
 
-    private boolean selectingSpareParts = false;
+        HBox chip = new HBox(8);
+        chip.setAlignment(Pos.CENTER);
+        chip.getStyleClass().add("part-chip");
 
+        Label nameLabel = new Label(sparePartsValue);
 
+        Button removeButton = new Button("×");
+        removeButton.getStyleClass().add("remove-button");
+
+        removeButton.setOnAction(event -> {
+            selectedSpareParts.remove(sparePartsValue);
+
+            lstSparePart.getChildren().remove(chip);
+
+            updateSparePartsCount();
+        });
+
+        chip.getChildren().addAll(nameLabel, removeButton);
+
+        lstSparePart.getChildren().add(chip);
+    }
+
+    private void updateSparePartsCount() {
+        lblSparePartsCount.setText(selectedSpareParts.size() + "items");
+    }
+
+    @FXML
     public void cmbCustomerOnAction(ActionEvent actionEvent) {
 
         String selected = cmbCustomer.getSelectionModel().getSelectedItem();
@@ -221,7 +287,7 @@ public class RepairRegistationPageController implements Initializable {
         selectingCustomer = true;
 
         try {
-            searchDelay.stop();
+            customerSearchDelay.stop();
 
             cmbCustomer.getEditor().setText(selected);
 
@@ -230,12 +296,33 @@ public class RepairRegistationPageController implements Initializable {
         } finally {
             selectingCustomer = false;
         }
-
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        txtRepairId.setText(service.genarateRepairId());
+
+    @FXML
+    public void cmbSparePartsOnAction(ActionEvent actionEvent) {
+
+        String selected = cmbSpareParts.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            return;
+        }
+
+        selectingSpareParts = true;
+
+        try {
+            sparePartsSearchDelay.stop();
+
+            cmbSpareParts.getEditor().setText(selected);
+
+            cmbSpareParts.hide();
+
+        } finally {
+            selectingSpareParts = false;
+        }
+    }
+
+    private void initializeCustomerSearch() {
 
         cmbCustomer.setEditable(true);
         cmbCustomer.getEditor().textProperty().addListener(
@@ -243,7 +330,7 @@ public class RepairRegistationPageController implements Initializable {
                     if (selectingCustomer) {
                         return;
                     }
-                    searchDelay.stop();
+                    customerSearchDelay.stop();
 
                     if (newValue == null || newValue.trim().isEmpty()) {
                         cmbCustomer.hide();
@@ -253,7 +340,7 @@ public class RepairRegistationPageController implements Initializable {
 
                     String keyword = newValue.trim();
 
-                    searchDelay.setOnFinished(event -> {
+                    customerSearchDelay.setOnFinished(event -> {
                         List<String> customers =
                                 service.searchCustomer(keyword);
 
@@ -271,40 +358,38 @@ public class RepairRegistationPageController implements Initializable {
                         }
                     });
 
-                    searchDelay.playFromStart();
+                    customerSearchDelay.playFromStart();
                 }
         );
+    }
 
-        cmbDeviceType.getItems().addAll("Laptop",
-                "Desktop PC",
-                "Mobile Phone",
-                "Tablet",
-                "Printer",
-                "Monitor",
-                "Other"
-        );
+
+    private void initializeSparePartsSearch() {
 
         cmbSpareParts.setEditable(true);
         cmbSpareParts.getEditor().textProperty().addListener(
                 (observable, oldValue, newValue) -> {
-                    if (selectingSpareParts){
+                    if (selectingSpareParts) {
                         return;
                     }
-                    searchDelay.stop();
+                    sparePartsSearchDelay.stop();
 
-                    if (newValue == null || newValue.trim().isEmpty()){
+                    if (newValue == null || newValue.trim().isEmpty()) {
                         cmbSpareParts.hide();
                         cmbSpareParts.getItems().clear();
                         return;
                     }
 
-                    String Keyword = newValue.trim();
-                    searchDelay.setOnFinished(event ->{
-                        List<String> spareParts = service.searchSpareParts(Keyword);
+                    String keyword = newValue.trim();
+
+                    sparePartsSearchDelay.setOnFinished(event -> {
+                        List<String> spareParts =
+                                service.searchSpareParts(keyword);
 
                         if (!selectingSpareParts &&
                                 cmbSpareParts.getEditor().getText()
-                                        .trim().equals(Keyword)) {
+                                        .trim().equals(keyword)) {
+
                             cmbSpareParts.getItems().setAll(spareParts);
 
                             if (!spareParts.isEmpty()) {
@@ -315,27 +400,29 @@ public class RepairRegistationPageController implements Initializable {
                         }
                     });
 
-                    searchDelay.playFromStart();
+                    sparePartsSearchDelay.playFromStart();
                 }
         );
     }
 
-    public void cmbSparePartsOnAction(ActionEvent actionEvent) {
-        String selected = cmbSpareParts.getSelectionModel().getSelectedItem();
 
-        if (selected == null){
-            return;
-        }
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        selectingSpareParts = true;
-
-        try {
-            searchDelay.stop();
-
-            cmbSpareParts.getEditor().setText(selected);
-            cmbSpareParts.hide();
-        }finally {
-            selectingCustomer = false;
-        }
+        txtRepairId.setText(service.genarateRepairId());
+        initializeCustomerSearch();
+        initializeSparePartsSearch();
+        cmbDeviceType.getItems().addAll("Laptop",
+                "Desktop PC",
+                "Mobile Phone",
+                "Tablet",
+                "Printer",
+                "Monitor",
+                "Other"
+        );
+        cmbTechnician.getItems().addAll("Jagath",
+                "Kamal",
+                "Nimal",
+                "Sunil");
     }
 }
