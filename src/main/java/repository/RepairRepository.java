@@ -50,7 +50,7 @@ public class RepairRepository {
         }
         int number = Integer.parseInt(lastId.substring(1));
 
-        return String.format("C%03d", number + 1);
+        return String.format("R%03d", number + 1);
 
     }
 }

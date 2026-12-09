@@ -172,6 +172,25 @@ public class RepairRegistrationPageController implements Initializable {
 
     @FXML
     void btnRegisterRepairOnAction(ActionEvent event) {
+
+        // Validate fields first
+        if (txtRepairId.getText() == null || txtRepairId.getText().trim().isEmpty() ||
+                cmbCustomer.getValue() == null ||
+                cmbDeviceType.getValue() == null ||
+                txtBrand.getText() == null || txtBrand.getText().trim().isEmpty() ||
+                txtModel.getText() == null || txtModel.getText().trim().isEmpty() ||
+                txtSerialNumber.getText() == null || txtSerialNumber.getText().trim().isEmpty() ||
+                txtReportedFault.getText() == null || txtReportedFault.getText().trim().isEmpty() ||
+                dpReceivedDate.getValue() == null ||
+                dpEstimatedDate.getValue() == null ||
+                cmbTechnician.getValue() == null ||
+                txtServiceCharge.getText() == null || txtServiceCharge.getText().trim().isEmpty()
+        ) {
+            new Alert(Alert.AlertType.ERROR, "Fill all required fields").show();
+            return;
+        }
+
+        // Create DTO
         RepairDto repairDto = new RepairDto();
 
         repairDto.setId(txtRepairId.getText());
@@ -181,33 +200,45 @@ public class RepairRegistrationPageController implements Initializable {
         repairDto.setDeviceModel(txtModel.getText());
         repairDto.setSerialNo(txtSerialNumber.getText());
         repairDto.setFault(txtReportedFault.getText());
-//        repairDto.setSpareParts(String.valueOf(lstSparePart.()));
+        repairDto.setSpareParts(
+                String.valueOf(lstSparePart.getChildren().stream()
+                        .map(node -> ((HBox) node).getChildren().get(0))
+                        .map(node -> ((Label) node).getText())
+                        .toList())
+        );
         repairDto.setReceivedDate(String.valueOf(dpReceivedDate.getValue()));
-        repairDto.setAssignedTechnion(String.valueOf(dpEstimatedDate.getValue()));
+        repairDto.setEstimatedDate(String.valueOf(dpEstimatedDate.getValue()));
         repairDto.setAssignedTechnion(String.valueOf(cmbTechnician.getValue()));
         repairDto.setServiceCharge(txtServiceCharge.getText());
-
-        if (txtRepairId.getText() == null || txtRepairId.getText().trim().isEmpty() ||
-                cmbCustomer.getValue().equals(null) ||
-                cmbDeviceType.getValue().equals(null) ||
-                txtBrand.getText() == null || txtBrand.getText().trim().isEmpty() ||
-                txtModel.getText() == null || txtModel.getText().trim().isEmpty() ||
-                txtSerialNumber.getText() == null || txtModel.getText().trim().isEmpty() ||
-                txtReportedFault.getText() == null || txtReportedFault.getText().trim().isEmpty() ||
-//            lstSpareParts.getItems() == null ||
-                dpEstimatedDate.getValue().equals(null) ||
-                cmbTechnician.getValue().equals(null) ||
-                txtServiceCharge.getText() == null || txtServiceCharge.getText().trim().isEmpty()
-        ) {
-            new Alert(Alert.AlertType.ERROR, "Fill all requird fields").show();
-        }
 
         boolean registeredRepairs = service.registerRepairs(repairDto);
 
         if (registeredRepairs) {
-            new Alert(Alert.AlertType.INFORMATION, "Successfully added repairs").show();
+            new Alert(Alert.AlertType.INFORMATION, "Successfully added repair").show();
+
+            cmbCustomer.getSelectionModel().clearSelection();
+            cmbCustomer.getEditor().clear();
+
+            cmbDeviceType.getSelectionModel().clearSelection();
+            txtBrand.clear();
+            txtModel.clear();
+            txtSerialNumber.clear();
+            txtReportedFault.clear();
+            cmbSpareParts.getSelectionModel().clearSelection();
+            lblSparePartsCount.setText(null);
+
+            selectedSpareParts.clear();
+            lstSparePart.getChildren().clear();
+
+            dpReceivedDate.setValue(null);
+            dpEstimatedDate.setValue(null);
+            cmbTechnician.getSelectionModel().clearSelection();
+            txtServiceCharge.clear();
+
+            txtRepairId.setText(service.genarateRepairId());
+
         } else {
-            new Alert(Alert.AlertType.ERROR, "failed to add customer").show();
+            new Alert(Alert.AlertType.ERROR, "Failed to add repair").show();
         }
     }
 
