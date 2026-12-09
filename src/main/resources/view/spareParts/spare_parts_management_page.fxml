@@ -277,15 +277,6 @@
 
                                 <TextField fx:id="txtStockQuantity" promptText="Enter stock quantity" styleClass="input-field" />
                             </VBox>
-
-                            <!-- REORDER LEVEL -->
-
-                            <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
-
-                                <Label styleClass="field-label" text="Reorder Level" />
-
-                                <TextField fx:id="txtReorderLevel" promptText="Enter reorder level" styleClass="input-field" />
-                            </VBox>
                      <rowConstraints>
                         <RowConstraints />
                         <RowConstraints />
