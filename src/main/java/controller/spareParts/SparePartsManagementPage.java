@@ -1,8 +1,12 @@
 package controller.spareParts;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import model.dto.SparePartsDto;
 import scean.SceanManager;
 import service.RepairService;
@@ -10,7 +14,10 @@ import service.SparePartsService;
 import service.impl.RepairServiceImpl;
 import service.impl.SparePartsServiceImpl;
 
-public class SparePartsManagementPage {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class SparePartsManagementPage implements Initializable {
 
     SparePartsService service = new SparePartsServiceImpl();
 
@@ -69,34 +76,32 @@ public class SparePartsManagementPage {
     private Button btnUpdate;
 
     @FXML
-    private ComboBox<?> cmbCategory;
+    private ComboBox<String> cmbCategory;
 
     @FXML
     private ComboBox<?> cmbStockFilter;
 
     @FXML
-    private TableColumn<?, ?> colCategory;
+    private TableColumn<SparePartsDto, String> colCategory;
 
     @FXML
-    private TableColumn<?, ?> colCompatibleDevice;
+    private TableColumn<SparePartsDto, String> colCompatibleDevice;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<SparePartsDto, String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<SparePartsDto, String> colPartName;
+
 
     @FXML
-    private TableColumn<?, ?> colReorderLevel;
+    private TableColumn<SparePartsDto, String> colStockQuantity;
 
     @FXML
-    private TableColumn<?, ?> colStockQuantity;
+    private TableColumn<SparePartsDto, String> colStockStatus;
 
     @FXML
-    private TableColumn<?, ?> colStockStatus;
-
-    @FXML
-    private TableColumn<?, ?> colUnitPrice;
+    private TableColumn<SparePartsDto, String> colUnitPrice;
 
     @FXML
     private Label lblAvailableStock;
@@ -114,7 +119,7 @@ public class SparePartsManagementPage {
     private Label lblTotalParts;
 
     @FXML
-    private TableView<?> tblSpareParts;
+    private TableView<SparePartsDto> tblSpareParts;
 
     @FXML
     private TextField txtCompatibleDevice;
@@ -251,4 +256,54 @@ public class SparePartsManagementPage {
 
     }
 
+    public void loadRepairs() {
+
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("id"));
+
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
+
+        colCompatibleDevice.setCellValueFactory(new PropertyValueFactory<>("compatibleDevice"));
+
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+
+        colStockQuantity.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
+
+        colStockStatus.setCellValueFactory(cellData -> {
+
+            String stock = cellData.getValue().getStockQuantity();
+
+            if (stock == null || stock.trim().isEmpty()
+                    || stock.equalsIgnoreCase("null")) {
+
+                return new SimpleStringProperty("Unknown");
+
+            } else if (Integer.parseInt(stock) == 0) {
+                return new SimpleStringProperty("Out of Stock");
+            } else if (Integer.parseInt(stock) < 5) {
+                return new SimpleStringProperty("Low Stock");
+            } else {
+                return new SimpleStringProperty("Available");
+            }
+        });
+
+        tblSpareParts.setItems(FXCollections.observableArrayList(service.getAllSpareParts()));
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        cmbCategory.getItems().addAll(
+                "Display Parts",
+                "Battery",
+                "Charging Parts",
+                "Audio Parts",
+                "Circuit Components",
+                "Cooling Parts",
+                "Input Parts",
+                "Camera Parts",
+                "Other"
+        );
+        loadRepairs();
+    }
 }

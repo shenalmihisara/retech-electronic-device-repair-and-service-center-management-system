@@ -40,4 +40,10 @@ public class SparePartsRepository {
 
         return true;
     }
+
+    public List<SparePartsEntity> getAllSpareParts() {
+        Session session = HibernateUtill.getSession();
+
+            return session.createQuery("FROM SparePartsEntity", SparePartsEntity.class).list();
+    }
 }
