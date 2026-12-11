@@ -2,15 +2,17 @@ package controller.spareParts;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import model.dto.SparePartsDto;
 import scean.SceanManager;
+import service.RepairService;
+import service.SparePartsService;
+import service.impl.RepairServiceImpl;
+import service.impl.SparePartsServiceImpl;
 
 public class SparePartsManagementPage {
+
+    SparePartsService service = new SparePartsServiceImpl();
 
     @FXML
     private Button btnAdd;
@@ -139,21 +141,6 @@ public class SparePartsManagementPage {
     private TextField txtUnitPrice;
 
     @FXML
-    void btnAddOnAction(ActionEvent event) {
-
-    }
-
-    @FXML
-    void btnClearOnAction(ActionEvent event) {
-
-    }
-
-    @FXML
-    void btnClearSearchOnAction(ActionEvent event) {
-
-    }
-
-    @FXML
     void btnCustomerOnAction(ActionEvent event) {
         SceanManager.switchPage("/view/customer/Customer_Management_page.fxml");
     }
@@ -220,6 +207,47 @@ public class SparePartsManagementPage {
 
     @FXML
     void btnUpdateOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void btnAddOnAction(ActionEvent event) {
+
+        SparePartsDto sparePartsDto = new SparePartsDto();
+
+        if (txtPartId == null || txtPartId.getText().trim().isEmpty() ||
+            txtPartName == null || txtPartName.getText().trim().isEmpty() ||
+            cmbCategory == null ||
+            txtCompatibleDevice == null || txtCompatibleDevice.getText().trim().isEmpty() ||
+            txtUnitPrice == null || txtUnitPrice.getText().trim().isEmpty() ||
+            txtStockQuantity == null || txtStockQuantity.getText().trim().isEmpty()
+        ){
+            new Alert(Alert.AlertType.ERROR, "Fill all required fields").show();
+        } else {
+            sparePartsDto.setId(txtPartId.getText());
+            sparePartsDto.setName(txtPartName.getText());
+            sparePartsDto.setCategory(String.valueOf(cmbCategory.getValue()));
+            sparePartsDto.setCompatibleDevice(txtCompatibleDevice.getText());
+            sparePartsDto.setUnitPrice(txtUnitPrice.getText());
+            sparePartsDto.setStockQuantity(txtStockQuantity.getText());
+
+            boolean IsAdded = service.addSpareParts(sparePartsDto);
+
+            if (IsAdded){
+                new Alert(Alert.AlertType.INFORMATION, "Successfully add spare parts").show();
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Failed to add spare parts").show();
+            }
+        }
+    }
+
+    @FXML
+    void btnClearOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void btnClearSearchOnAction(ActionEvent event) {
 
     }
 
