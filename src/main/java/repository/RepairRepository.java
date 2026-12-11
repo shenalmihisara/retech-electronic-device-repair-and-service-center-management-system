@@ -6,6 +6,8 @@ import model.entity.RepairEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.List;
+
 public class RepairRepository {
 
     RepairEntity repair = new RepairEntity();
@@ -27,7 +29,9 @@ public class RepairRepository {
         repair.setSerialNo(repairDto.getSerialNo());
         repair.setEstimatedDate(repairDto.getEstimatedDate());
         repair.setSpareParts(repairDto.getSpareParts());
+        repair.setTechnician(repairDto.getAssignedTechnion());
         repair.setServiceCharge(repairDto.getServiceCharge());
+        repair.setRepairStatus(repairDto.getRepairStatus());
 
         session.persist(repair);
         transaction.commit();
@@ -52,5 +56,72 @@ public class RepairRepository {
 
         return String.format("R%03d", number + 1);
 
+    }
+
+    public List<RepairEntity> getAllCustomer() {
+        Session session = HibernateUtill.getSession();
+
+        String HQL = "FROM RepairEntity";
+
+        return session.createQuery(HQL, RepairEntity.class).list();
+    }
+
+    public Long getRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r", Long.class)
+                .getSingleResult();
+
+    }
+
+    public RepairEntity searchRepairDetails(String id) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("FROM RepairEntity WHERE id = :id", RepairEntity.class)
+                .setParameter("id", id)
+                .uniqueResult();
+    }
+
+    public boolean repairIsExist(String id) {
+        Session session = HibernateUtill.getSession();
+
+        RepairEntity repair = session.find(RepairEntity.class, id);
+
+        return repair != null;
+    }
+
+    public boolean updateStatus(String status, String repairId) {
+        Session session = HibernateUtill.getSession();
+        Transaction transaction = session.beginTransaction();
+
+        RepairEntity findId = session.find(RepairEntity.class, repairId);
+
+        if (findId != null){
+            findId.setRepairStatus(String.valueOf(status));
+        }
+
+        transaction.commit();
+        return true;
+    }
+
+    public Long getRecivedRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'Received'", Long.class)
+                .getSingleResult();
+    }
+
+    public Long getInProgressRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'In progress'", Long.class)
+                .getSingleResult();
+    }
+
+    public Long getCompleatedRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'Completed'", Long.class)
+                .getSingleResult();
     }
 }

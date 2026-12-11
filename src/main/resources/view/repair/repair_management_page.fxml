@@ -248,7 +248,7 @@
 
                         <ComboBox fx:id="cmbStatusFilter" prefWidth="155.0" promptText="All Statuses" styleClass="input-field" />
 
-                        <Button onAction="#btnClearFilterOnAction" styleClass="clear-button" text="Clear Filter" />
+                        <Button onAction="#btnRefreshOnAction" styleClass="clear-button" text="Refresh" />
 
                     </HBox>
 

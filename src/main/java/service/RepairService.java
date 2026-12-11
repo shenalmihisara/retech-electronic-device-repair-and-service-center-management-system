@@ -11,5 +11,21 @@ public interface RepairService {
 
     List<String> searchCustomer(String newValue);
 
-    List<String> searchSpareParts(String keyword);;
+    List<String> searchSpareParts(String keyword);
+
+    List<RepairDto> getAllCustomer();
+
+    Long getRepairCount();
+
+    RepairDto searchRepairDetails(String id);
+
+    boolean repairIsExist(String id);
+
+    boolean updateStatus(String status, String txtRepairId);
+
+    Long getRecivedRepairCount();
+
+    Long getInProgressRepairCount();
+
+    Long getCompleatedRepairCount();
 }
