@@ -14,6 +14,7 @@ public class RepairDto {
     private String estimatedDate;
     private String assignedTechnion;
     private String serviceCharge;
+    private String repairStatus;
 
     public String getId() {
         return id;
@@ -111,10 +112,17 @@ public class RepairDto {
         this.serviceCharge = serviceCharge;
     }
 
-    public RepairDto(
-            String id, String customer, String deviceType, String brand, String deviceModel, String serialNo,
-            String fault, String spareParts, String receivedDate, String estimatedDate, String assignedTechnion,
-            String serviceCharge) {
+    public String getRepairStatus() {
+        return repairStatus;
+    }
+
+    public void setRepairStatus(String repairStatus) {
+        this.repairStatus = repairStatus;
+    }
+
+    public RepairDto(String id, String customer, String deviceType, String brand, String deviceModel,
+                     String serialNo, String fault, String spareParts, String receivedDate, String estimatedDate,
+                     String assignedTechnion, String serviceCharge, String repairStatus) {
         this.id = id;
         this.customer = customer;
         this.deviceType = deviceType;
@@ -127,6 +135,7 @@ public class RepairDto {
         this.estimatedDate = estimatedDate;
         this.assignedTechnion = assignedTechnion;
         this.serviceCharge = serviceCharge;
+        this.repairStatus = repairStatus;
     }
 
     public RepairDto() {
@@ -147,6 +156,7 @@ public class RepairDto {
                 ", estimatedDate='" + estimatedDate + '\'' +
                 ", assignedTechnion='" + assignedTechnion + '\'' +
                 ", serviceCharge='" + serviceCharge + '\'' +
+                ", repairStatus='" + repairStatus + '\'' +
                 '}';
     }
 }

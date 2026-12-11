@@ -210,6 +210,7 @@ public class RepairRegistrationPageController implements Initializable {
         repairDto.setEstimatedDate(String.valueOf(dpEstimatedDate.getValue()));
         repairDto.setAssignedTechnion(String.valueOf(cmbTechnician.getValue()));
         repairDto.setServiceCharge(txtServiceCharge.getText());
+        repairDto.setRepairStatus(lblRepairStatus.getText());
 
         boolean registeredRepairs = service.registerRepairs(repairDto);
 
