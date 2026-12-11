@@ -63,4 +63,27 @@ public class RepairServiceImpl implements RepairService {
     public Long getRepairCount() {
         return repairRepository.getRepairCount();
     }
+
+    @Override
+    public RepairDto searchRepairDetails(String id) {
+        RepairEntity repair = repairRepository.searchRepairDetails(id);
+        RepairDto repairDto = new RepairDto();
+
+        repairDto.setCustomer(repair.getCustomer());
+        repairDto.setDeviceType(repair.getDeviceType());
+        repairDto.setDeviceModel(repair.getDeviceModel());
+        repairDto.setRepairStatus(repair.getRepairStatus());
+
+        return repairDto;
+    }
+
+    @Override
+    public boolean repairIsExist(String id) {
+        return repairRepository.repairIsExist(id);
+    }
+
+    @Override
+    public boolean updateStatus(String status, String RepairId) {
+        return repairRepository.updateStatus(status, RepairId);
+    }
 }

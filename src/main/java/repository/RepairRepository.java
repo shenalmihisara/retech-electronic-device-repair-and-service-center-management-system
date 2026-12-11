@@ -73,4 +73,34 @@ public class RepairRepository {
                 .getSingleResult();
 
     }
+
+    public RepairEntity searchRepairDetails(String id) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("FROM RepairEntity WHERE id = :id", RepairEntity.class)
+                .setParameter("id", id)
+                .uniqueResult();
+    }
+
+    public boolean repairIsExist(String id) {
+        Session session = HibernateUtill.getSession();
+
+        RepairEntity repair = session.find(RepairEntity.class, id);
+
+        return repair != null;
+    }
+
+    public boolean updateStatus(String status, String repairId) {
+        Session session = HibernateUtill.getSession();
+        Transaction transaction = session.beginTransaction();
+
+        RepairEntity findId = session.find(RepairEntity.class, repairId);
+
+        if (findId != null){
+            findId.setRepairStatus(String.valueOf(status));
+        }
+
+        transaction.commit();
+        return true;
+    }
 }
