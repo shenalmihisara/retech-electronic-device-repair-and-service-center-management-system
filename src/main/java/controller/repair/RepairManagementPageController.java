@@ -1,16 +1,28 @@
 package controller.repair;
 
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import model.dto.RepairDto;
+import model.entity.RepairEntity;
 import scean.SceanManager;
+import service.RepairService;
+import service.impl.RepairServiceImpl;
 
-public class RepairManagementPageController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class RepairManagementPageController implements Initializable {
+
+    RepairService repairService = new RepairServiceImpl();
 
     @FXML
     private Button btnCustomer;
@@ -43,28 +55,28 @@ public class RepairManagementPageController {
     private ComboBox<?> cmbStatusFilter;
 
     @FXML
-    private TableColumn<?, ?> colBrandModel;
+    private TableColumn<RepairDto, String> colBrandModel;
 
     @FXML
-    private TableColumn<?, ?> colCharge;
+    private TableColumn<RepairDto, String> colCharge;
 
     @FXML
-    private TableColumn<?, ?> colCustomer;
+    private TableColumn<RepairDto, String> colCustomer;
 
     @FXML
-    private TableColumn<?, ?> colDevice;
+    private TableColumn<RepairDto, String> colDevice;
 
     @FXML
-    private TableColumn<?, ?> colReceivedDate;
+    private TableColumn<RepairDto, String> colReceivedDate;
 
     @FXML
-    private TableColumn<?, ?> colRepairId;
+    private TableColumn<RepairDto, String> colRepairId;
 
     @FXML
-    private TableColumn<?, ?> colStatus;
+    private TableColumn<RepairDto, String> colStatus;
 
     @FXML
-    private TableColumn<?, ?> colTechnician;
+    private TableColumn<RepairDto, String> colTechnician;
 
     @FXML
     private Label lblCompletedRepairs;
@@ -82,7 +94,7 @@ public class RepairManagementPageController {
     private Label lblTotalRepairs;
 
     @FXML
-    private TableView<?> tblRepairs;
+    private TableView<RepairDto> tblRepairs;
 
     @FXML
     private TextField txtSearch;
@@ -118,6 +130,7 @@ public class RepairManagementPageController {
 
     @FXML
     void btnNewRepairOnAction(ActionEvent event) {
+        SceanManager.switchPage("/view/repair/repair_registation_page.fxml");
     }
 
     @FXML
@@ -132,6 +145,7 @@ public class RepairManagementPageController {
 
     @FXML
     void btnReportsOnAction(ActionEvent event) {
+        SceanManager.switchPage("/view/report/report_page.fxml");
     }
 
     @FXML
@@ -147,4 +161,23 @@ public class RepairManagementPageController {
     void btnViewDetailsOnAction(ActionEvent event) {
     }
 
+    public void loadRepair(){
+        colRepairId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colCustomer.setCellValueFactory(new PropertyValueFactory<>("customer"));
+        colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
+        colBrandModel.setCellValueFactory(new PropertyValueFactory<>("brand"));
+        colReceivedDate.setCellValueFactory(new PropertyValueFactory<>("receivedDate"));
+        colTechnician.setCellValueFactory(new PropertyValueFactory<>("assignedTechnion"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("repairStatus"));
+        colCharge.setCellValueFactory(new PropertyValueFactory<>("serviceCharge"));
+
+        tblRepairs.setItems(FXCollections.observableList(repairService.getAllCustomer()));
+
+        lblRepairCount.setText("Showing " + repairService.getRepairCount() + " repair Records");
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        loadRepair();
+    }
 }

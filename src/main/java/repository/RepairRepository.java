@@ -6,6 +6,8 @@ import model.entity.RepairEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.List;
+
 public class RepairRepository {
 
     RepairEntity repair = new RepairEntity();
@@ -27,7 +29,9 @@ public class RepairRepository {
         repair.setSerialNo(repairDto.getSerialNo());
         repair.setEstimatedDate(repairDto.getEstimatedDate());
         repair.setSpareParts(repairDto.getSpareParts());
+        repair.setTechnician(repairDto.getAssignedTechnion());
         repair.setServiceCharge(repairDto.getServiceCharge());
+        repair.setRepairStatus(repairDto.getRepairStatus());
 
         session.persist(repair);
         transaction.commit();
@@ -51,6 +55,22 @@ public class RepairRepository {
         int number = Integer.parseInt(lastId.substring(1));
 
         return String.format("R%03d", number + 1);
+
+    }
+
+    public List<RepairEntity> getAllCustomer() {
+        Session session = HibernateUtill.getSession();
+
+        String HQL = "FROM RepairEntity";
+
+        return session.createQuery(HQL, RepairEntity.class).list();
+    }
+
+    public Long getRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r", Long.class)
+                .getSingleResult();
 
     }
 }

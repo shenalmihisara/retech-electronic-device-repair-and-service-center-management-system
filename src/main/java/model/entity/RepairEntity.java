@@ -21,19 +21,21 @@ public class RepairEntity {
     private String estimatedDate;
     private String assignedTechnion;
     private String serviceCharge;
+    private String technician;
+    private String repairStatus;
 
     @Column(updatable = false)
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     @PrePersist
-    protected void onCreate(){
+    protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
-    protected void OnUpdate(){
+    protected void OnUpdate() {
         updatedAt = LocalDateTime.now();
     }
 
@@ -133,6 +135,22 @@ public class RepairEntity {
         this.serviceCharge = serviceCharge;
     }
 
+    public String getTechnician() {
+        return technician;
+    }
+
+    public void setTechnician(String technician) {
+        this.technician = technician;
+    }
+
+    public String getRepairStatus() {
+        return repairStatus;
+    }
+
+    public void setRepairStatus(String repairStatus) {
+        this.repairStatus = repairStatus;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -149,11 +167,10 @@ public class RepairEntity {
         this.updatedAt = updatedAt;
     }
 
-    public RepairEntity(
-                        String id, String customer, String deviceType, String brand, String deviceModel,
-                        String serialNo, String fault, String spareParts, String receivedDate, String estimatedDate,
-                        String assignedTechnion, String serviceCharge, LocalDateTime createdAt, LocalDateTime updatedAt
-    ) {
+    public RepairEntity(String id, String customer, String deviceType, String brand, String deviceModel,
+                        String serialNo, String fault, String spareParts, String receivedDate,
+                        String estimatedDate, String assignedTechnion, String serviceCharge,
+                        String technician, String repairStatus, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.customer = customer;
         this.deviceType = deviceType;
@@ -166,6 +183,8 @@ public class RepairEntity {
         this.estimatedDate = estimatedDate;
         this.assignedTechnion = assignedTechnion;
         this.serviceCharge = serviceCharge;
+        this.technician = technician;
+        this.repairStatus = repairStatus;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -182,12 +201,14 @@ public class RepairEntity {
                 ", brand='" + brand + '\'' +
                 ", deviceModel='" + deviceModel + '\'' +
                 ", serialNo='" + serialNo + '\'' +
-                ", Fault='" + fault + '\'' +
+                ", fault='" + fault + '\'' +
                 ", spareParts='" + spareParts + '\'' +
                 ", receivedDate='" + receivedDate + '\'' +
                 ", estimatedDate='" + estimatedDate + '\'' +
                 ", assignedTechnion='" + assignedTechnion + '\'' +
                 ", serviceCharge='" + serviceCharge + '\'' +
+                ", technician='" + technician + '\'' +
+                ", repairStatus='" + repairStatus + '\'' +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
                 '}';

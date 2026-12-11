@@ -9,8 +9,7 @@ import org.hibernate.cfg.Configuration;
 
 public class HibernateUtill {
 
-    private static final SessionFactory sessionFactory =
-            new Configuration().configure()
+    private static final SessionFactory sessionFactory = new Configuration().configure()
                     .addAnnotatedClass(CustomerEntity.class)
                     .addAnnotatedClass(RepairEntity.class)
                     .addAnnotatedClass(SparePartsEntity.class)
