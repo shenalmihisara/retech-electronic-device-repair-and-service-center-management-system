@@ -103,4 +103,25 @@ public class RepairRepository {
         transaction.commit();
         return true;
     }
+
+    public Long getRecivedRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'Received'", Long.class)
+                .getSingleResult();
+    }
+
+    public Long getInProgressRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'In progress'", Long.class)
+                .getSingleResult();
+    }
+
+    public Long getCompleatedRepairCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'Completed'", Long.class)
+                .getSingleResult();
+    }
 }

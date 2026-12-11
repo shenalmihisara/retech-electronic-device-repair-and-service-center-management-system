@@ -103,11 +103,6 @@ public class RepairManagementPageController implements Initializable {
     private TextField txtSearch;
 
     @FXML
-    void btnClearFilterOnAction(ActionEvent event) {
-
-    }
-
-    @FXML
     void btnCustomerOnAction(ActionEvent event) {
         SceanManager.switchPage("/view/customer/Customer_Management_page.fxml");
     }
@@ -186,8 +181,21 @@ public class RepairManagementPageController implements Initializable {
         lblRepairCount.setText("Showing " + repairService.getRepairCount() + " repair Records");
     }
 
+    public void getCounts(){
+        lblTotalRepairs.setText(String.valueOf(repairService.getRepairCount()));
+        lblReceivedRepairs.setText(String.valueOf(repairService.getRecivedRepairCount()));
+        lblInProgressRepairs.setText(String.valueOf(repairService.getInProgressRepairCount()));
+        lblCompletedRepairs.setText(String.valueOf(repairService.getCompleatedRepairCount()));
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         loadRepair();
+        getCounts();
+    }
+
+    public void btnRefreshOnAction(ActionEvent actionEvent) {
+        loadRepair();
+        getCounts();
     }
 }

@@ -86,4 +86,19 @@ public class RepairServiceImpl implements RepairService {
     public boolean updateStatus(String status, String RepairId) {
         return repairRepository.updateStatus(status, RepairId);
     }
+
+    @Override
+    public Long getRecivedRepairCount() {
+        return repairRepository.getRecivedRepairCount();
+    }
+
+    @Override
+    public Long getInProgressRepairCount() {
+        return repairRepository.getInProgressRepairCount();
+    }
+
+    @Override
+    public Long getCompleatedRepairCount() {
+        return repairRepository.getCompleatedRepairCount();
+    }
 }

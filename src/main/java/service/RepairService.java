@@ -22,4 +22,10 @@ public interface RepairService {
     boolean repairIsExist(String id);
 
     boolean updateStatus(String status, String txtRepairId);
+
+    Long getRecivedRepairCount();
+
+    Long getInProgressRepairCount();
+
+    Long getCompleatedRepairCount();
 }
