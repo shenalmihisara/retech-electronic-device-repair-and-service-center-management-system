@@ -30,7 +30,7 @@ public class SparePartsManagementPageController implements Initializable {
     private Button btnClear;
 
     @FXML
-    private Button btnClearSearch;
+    public Button btnRefresh;
 
     @FXML
     private Button btnCustomer;
@@ -159,7 +159,13 @@ public class SparePartsManagementPageController implements Initializable {
 
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
-
+        Stage stage = new Stage();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/spareParts/spare_part_delete_page.fxml"))));
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -213,6 +219,11 @@ public class SparePartsManagementPageController implements Initializable {
     }
 
     @FXML
+    public void btnRefreshOnAction(ActionEvent actionEvent) {
+
+    }
+
+    @FXML
     void btnUpdateOnAction(ActionEvent event) {
         Stage stage = new Stage();
 
@@ -243,7 +254,7 @@ public class SparePartsManagementPageController implements Initializable {
             sparePartsDto.setCategory(String.valueOf(cmbCategory.getValue()));
             sparePartsDto.setCompatibleDevice(txtCompatibleDevice.getText());
             sparePartsDto.setUnitPrice(txtUnitPrice.getText());
-            sparePartsDto.setStockQuantity(txtStockQuantity.getText());
+            sparePartsDto.setStockQuantity(Integer.valueOf(txtStockQuantity.getText()));
 
             boolean IsAdded = service.addSpareParts(sparePartsDto);
 
@@ -260,28 +271,17 @@ public class SparePartsManagementPageController implements Initializable {
 
     }
 
-    @FXML
-    void btnClearSearchOnAction(ActionEvent event) {
-
-    }
-
     public void loadRepairs() {
 
         colPartId.setCellValueFactory(new PropertyValueFactory<>("id"));
-
         colPartName.setCellValueFactory(new PropertyValueFactory<>("name"));
-
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
-
         colCompatibleDevice.setCellValueFactory(new PropertyValueFactory<>("compatibleDevice"));
-
         colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
-
         colStockQuantity.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
-
         colStockStatus.setCellValueFactory(cellData -> {
 
-            String stock = cellData.getValue().getStockQuantity();
+            String stock = String.valueOf(cellData.getValue().getStockQuantity());
 
             if (stock == null || stock.trim().isEmpty()
                     || stock.equalsIgnoreCase("null")) {
@@ -302,17 +302,14 @@ public class SparePartsManagementPageController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        txtPartId.setText(service.generateSparePartId());
         cmbCategory.getItems().addAll(
-                "Display Parts",
-                "Battery",
-                "Charging Parts",
-                "Audio Parts",
-                "Circuit Components",
-                "Cooling Parts",
-                "Input Parts",
-                "Camera Parts",
-                "Other"
-        );
+                "Display Parts", "Battery", "Charging Parts", "Audio Parts", "Circuit Components", "Cooling Parts",
+                "Input Parts", "Camera Parts", "Other");
         loadRepairs();
+        lblTotalParts.setText(String.valueOf(service.getAllPartsCount()));
+        lblAvailableStock.setText(String.valueOf(service.getAvailableStockCount()));
+        lblLowStock.setText(String.valueOf(service.getLowStockCCount()));
+        lblOutOfStock.setText(String.valueOf(service.getOutOfStockCount()));
     }
 }

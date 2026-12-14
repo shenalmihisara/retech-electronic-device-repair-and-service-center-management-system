@@ -33,11 +33,36 @@ public class SparePartsServiceImpl implements SparePartsService {
             dto.setCategory(entity.getCategory());
             dto.setCompatibleDevice(entity.getCompatibleDevice());
             dto.setUnitPrice(String.valueOf(entity.getUnitPrice()));
-            dto.setStockQuantity(String.valueOf(entity.getStockQuantity()));
+            dto.setStockQuantity(entity.getStockQuantity());
 
             dtoList.add(dto);
         }
 
         return dtoList;
+    }
+
+    @Override
+    public Long getAllPartsCount() {
+        return repository.getAllPartsCount();
+    }
+
+    @Override
+    public Long getAvailableStockCount() {
+        return repository.getAvailableStockCount();
+    }
+
+    @Override
+    public Long getLowStockCCount() {
+        return repository.getLowStockCCount();
+    }
+
+    @Override
+    public Long getOutOfStockCount() {
+        return repository.getOutOfStockCount();
+    }
+
+    @Override
+    public String generateSparePartId() {
+        return repository.generateSparePartId();
     }
 }

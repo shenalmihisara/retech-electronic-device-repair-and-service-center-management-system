@@ -182,7 +182,7 @@
 
                             <Label styleClass="stat-title" text="LOW STOCK" />
 
-                            <Label fx:id="lblLowStock" styleClass="stat-number low-stock-number" text="0" />
+                            <Label fx:id="lblLowStock" styleClass="stat-number" text="0" />
 
                             <Label styleClass="stat-description" text="Parts need restocking" />
                         </VBox>
@@ -191,7 +191,7 @@
 
                             <Label styleClass="stat-title" text="OUT OF STOCK" />
 
-                            <Label fx:id="lblOutOfStock" styleClass="stat-number out-stock-number" text="0" />
+                            <Label fx:id="lblOutOfStock" styleClass="stat-number" text="0" />
 
                             <Label styleClass="stat-description" text="Currently unavailable" />
                         </VBox>
@@ -335,7 +335,7 @@
 
                             <Button fx:id="btnSearch" onAction="#btnSearchOnAction" styleClass="primary-button" text="Search" />
 
-                            <Button fx:id="btnClearSearch" onAction="#btnClearSearchOnAction" styleClass="clear-button" text="Clear" />
+                            <Button fx:id="btnRefresh" onAction="#btnRefreshOnAction" styleClass="clear-button" text="Refresh" />
 
                         </HBox>
 

@@ -46,4 +46,50 @@ public class SparePartsRepository {
 
             return session.createQuery("FROM SparePartsEntity", SparePartsEntity.class).list();
     }
+
+    public Long getAllPartsCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(s) FROM SparePartsEntity s", Long.class)
+                .getSingleResult();
+    }
+
+    public Long getAvailableStockCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(s) FROM SparePartsEntity s WHERE s.stockQuantity >= 5", Long.class)
+                .uniqueResult();
+
+    }
+
+    public Long getLowStockCCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(s) FROM SparePartsEntity s WHERE s.stockQuantity < 5", Long.class)
+                .uniqueResult();
+    }
+
+    public Long getOutOfStockCount() {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT COUNT(s) FROM SparePartsEntity s WHERE s.stockQuantity = 0", Long.class)
+                .uniqueResult();
+    }
+
+    public String generateSparePartId() {
+        Session session = HibernateUtill.getSession();
+
+        String lastId = session.createQuery("SELECT s.id FROM SparePartsEntity s ORDER BY s.id DESC", String.class)
+                .setMaxResults(1)
+                .uniqueResult();
+
+        if (lastId == null){
+            return "S001";
+        }
+        if (lastId.matches("R\\d+")){
+            throw new IllegalStateException("Invalide Spare part id in database" + lastId);
+        }
+        int number = Integer.parseInt(lastId.substring(1));
+        return String.format("S%03d", number + 1);
+    }
 }
