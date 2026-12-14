@@ -260,6 +260,13 @@ public class SparePartsManagementPageController implements Initializable {
 
             if (IsAdded){
                 new Alert(Alert.AlertType.INFORMATION, "Successfully add spare parts").show();
+
+                txtPartId.setText(service.generateSparePartId());
+                txtPartName.clear();
+                cmbCategory.getSelectionModel().clearSelection();
+                txtCompatibleDevice.clear();
+                txtUnitPrice.clear();
+                txtStockQuantity.clear();
             } else {
                 new Alert(Alert.AlertType.ERROR, "Failed to add spare parts").show();
             }
