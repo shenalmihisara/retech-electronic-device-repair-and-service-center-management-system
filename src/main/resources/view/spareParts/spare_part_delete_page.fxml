@@ -12,165 +12,87 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="750.0"
-            prefWidth="650.0"
-            stylesheets="@../css/sparePartsDelete.css"
-            xmlns="http://javafx.com/javafx/26"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.spareParts.SparePartsDeletePageController">
+<AnchorPane prefHeight="750.0" prefWidth="650.0" stylesheets="@../css/sparePartsDelete.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.spareParts.SparePartsDeletePageController">
 
     <children>
 
-        <ScrollPane fitToWidth="true"
-                    hbarPolicy="NEVER"
-                    AnchorPane.bottomAnchor="0"
-                    AnchorPane.leftAnchor="0"
-                    AnchorPane.rightAnchor="0"
-                    AnchorPane.topAnchor="0">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
             <content>
 
                 <VBox spacing="20">
 
                     <padding>
-                        <Insets bottom="30" left="40" right="40" top="30"/>
+                        <Insets bottom="30" left="40" right="40" top="30" />
                     </padding>
 
                     <!-- HEADER -->
                     <VBox spacing="6">
 
-                        <Label styleClass="heading"
-                               text="Delete Spare Part"/>
+                        <Label styleClass="heading" text="Delete Spare Part" />
 
-                        <Label styleClass="subtitle"
-                               text="Find and remove spare part information"/>
+                        <Label styleClass="subtitle" text="Find and remove spare part information" />
 
                     </VBox>
 
                     <!-- PART ID -->
                     <VBox spacing="7">
 
-                        <Label styleClass="field-label"
-                               text="Part ID"/>
+                        <Label styleClass="field-label" text="Part ID" />
 
                         <HBox spacing="12">
 
-                            <TextField fx:id="txtPartId"
-                                       promptText="Enter Part ID"
-                                       styleClass="input-field"
-                                       HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="txtPartId" promptText="Enter Part ID" styleClass="input-field" HBox.hgrow="ALWAYS" />
 
-                            <Button fx:id="btnGetDetails"
-                                    onAction="#btnGetDetailsOnAction"
-                                    styleClass="search-button"
-                                    text="Get Details"/>
+                            <Button fx:id="btnGetDetails" onAction="#btnGetDetailsOnAction" styleClass="search-button" text="Get Details" />
 
                         </HBox>
 
                     </VBox>
 
                     <!-- SPARE PART DETAILS -->
-                    <VBox fx:id="sparePartsDetailsBox"
-                          managed="true"
-                          spacing="15"
-                          styleClass="form-card"
-                          visible="true">
+                    <VBox fx:id="sparePartsDetailsBox" managed="true" spacing="15" styleClass="form-card" visible="true">
 
-                        <Label styleClass="section-heading"
-                               text="Spare Part Details"/>
+                        <Label styleClass="section-heading" text="Spare Part Details" />
 
                         <GridPane hgap="20" vgap="18">
 
                             <columnConstraints>
-                                <ColumnConstraints percentWidth="35"/>
-                                <ColumnConstraints percentWidth="65"/>
+                                <ColumnConstraints percentWidth="35" />
+                                <ColumnConstraints percentWidth="65" />
                             </columnConstraints>
 
-                            <Label text="Part ID"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="0"/>
+                            <Label styleClass="field-label" text="Part ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                            <Label fx:id="lblPartId"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="0"/>
+                            <Label fx:id="lblPartId" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                            <Label text="Part Name"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="1"/>
+                            <Label styleClass="field-label" text="Part Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                            <Label fx:id="lblPartName"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="1"/>
+                            <Label fx:id="lblPartName" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                            <Label text="Category"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="2"/>
+                            <Label styleClass="field-label" text="Category" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
-                            <Label fx:id="lblCategory"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="2"/>
+                            <Label fx:id="lblCategory" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                            <Label text="Compatible Device"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="3"/>
+                            <Label styleClass="field-label" text="Compatible Device" GridPane.columnIndex="0" GridPane.rowIndex="3" />
 
-                            <Label fx:id="lblCompatibleDevice"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="3"/>
+                            <Label fx:id="lblCompatibleDevice" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                            <Label text="Unit Price"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="4"/>
+                            <Label styleClass="field-label" text="Unit Price" GridPane.columnIndex="0" GridPane.rowIndex="4" />
 
-                            <Label fx:id="lblUnitPrice"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="4"/>
+                            <Label fx:id="lblUnitPrice" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                            <Label text="Stock Quantity"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="5"/>
+                            <Label styleClass="field-label" text="Stock Quantity" GridPane.columnIndex="0" GridPane.rowIndex="5" />
 
-                            <Label fx:id="lblStockQuantity"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="5"/>
-
-                            <Label text="Reorder Level"
-                                   styleClass="field-label"
-                                   GridPane.columnIndex="0"
-                                   GridPane.rowIndex="6"/>
-
-                            <Label fx:id="lblReorderLevel"
-                                   text="-"
-                                   styleClass="detail-value"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="6"/>
+                            <Label fx:id="lblStockQuantity" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
                             <rowConstraints>
-                                <RowConstraints/>
-                                <RowConstraints/>
-                                <RowConstraints/>
-                                <RowConstraints/>
-                                <RowConstraints/>
-                                <RowConstraints/>
-                                <RowConstraints/>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
                             </rowConstraints>
 
                         </GridPane>
@@ -178,27 +100,17 @@
                     </VBox>
 
                     <!-- DELETE CONFIRMATION -->
-                    <VBox spacing="12"
-                          styleClass="warning-card">
+                    <VBox spacing="12" styleClass="warning-card">
 
-                        <Label styleClass="warning-heading"
-                               text="Delete Confirmation"/>
+                        <Label styleClass="warning-heading" text="Delete Confirmation" />
 
-                        <Label styleClass="warning-message"
-                               text="Are you sure you want to delete this spare part? This action cannot be undone."
-                               wrapText="true"/>
+                        <Label styleClass="warning-message" text="Are you sure you want to delete this spare part? This action cannot be undone." wrapText="true" />
 
                         <HBox alignment="CENTER_RIGHT" spacing="12">
 
-                            <Button fx:id="btnCancel"
-                                    onAction="#btnCancelOnAction"
-                                    styleClass="cancel-button"
-                                    text="Cancel"/>
+                            <Button fx:id="btnCancel" onAction="#btnCancelOnAction" styleClass="cancel-button" text="Cancel" />
 
-                            <Button fx:id="btnDelete"
-                                    onAction="#btnDeleteOnAction"
-                                    styleClass="delete-button"
-                                    text="Delete Spare Part"/>
+                            <Button fx:id="btnDelete" onAction="#btnDeleteOnAction" styleClass="delete-button" text="Delete Spare Part" />
 
                         </HBox>
 

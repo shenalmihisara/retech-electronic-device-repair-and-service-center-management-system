@@ -22,4 +22,6 @@ public interface SparePartsService {
     SparePartsDto getDeletedDetails(String id);
 
     boolean SparePartIsExist(String id);
+
+    boolean deleteSparePart(String id);
 }

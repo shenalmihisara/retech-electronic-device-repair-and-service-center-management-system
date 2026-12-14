@@ -87,4 +87,9 @@ public class SparePartsServiceImpl implements SparePartsService {
     public boolean SparePartIsExist(String id) {
         return repository.SparePartIsExist(id);
     }
+
+    @Override
+    public boolean deleteSparePart(String id) {
+        return repository.deleteSparePart(id);
+    }
 }

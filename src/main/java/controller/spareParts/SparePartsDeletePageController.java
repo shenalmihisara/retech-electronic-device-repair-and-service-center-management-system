@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.dto.SparePartsDto;
 import service.SparePartsService;
 import service.impl.SparePartsServiceImpl;
@@ -53,12 +54,23 @@ public class SparePartsDeletePageController {
 
     @FXML
     void btnCancelOnAction(ActionEvent event) {
-
+        Stage stage = (Stage) btnCancel.getScene().getWindow();
+        stage.close();
     }
 
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
+        if (service.deleteSparePart(txtPartId.getText())){
+            new Alert(Alert.AlertType.INFORMATION, "Successfully delete spare part").show();
 
+            txtPartId.setText(null);
+            lblPartId.setText(null);
+            lblPartName.setText(null);
+            lblCategory.setText(null);
+            lblCompatibleDevice.setText(null);
+            lblUnitPrice.setText(null);
+            lblStockQuantity.setText(null);
+        }
     }
 
     @FXML

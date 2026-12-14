@@ -106,4 +106,17 @@ public class SparePartsRepository {
 
         return session.find(SparePartsEntity.class, id) != null;
     }
+
+    public boolean deleteSparePart(String id) {
+        Session session = HibernateUtill.getSession();
+
+        Transaction transaction = session.beginTransaction();
+
+        int row = session.createQuery("DELETE FROM SparePartsEntity WHERE id = :id")
+                .setParameter("id", id)
+                .executeUpdate();
+        transaction.commit();
+
+        return row > 0;
+    }
 }
