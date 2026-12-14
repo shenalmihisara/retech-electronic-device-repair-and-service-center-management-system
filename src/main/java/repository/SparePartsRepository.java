@@ -92,4 +92,18 @@ public class SparePartsRepository {
         int number = Integer.parseInt(lastId.substring(1));
         return String.format("S%03d", number + 1);
     }
+
+    public SparePartsEntity getDeletedSparePartDetails(String id) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("FROM SparePartsEntity WHERE id = :id", SparePartsEntity.class)
+                .setParameter("id", id)
+                .uniqueResult();
+    }
+
+    public boolean SparePartIsExist(String id) {
+        Session session = HibernateUtill.getSession();
+
+        return session.find(SparePartsEntity.class, id) != null;
+    }
 }

@@ -17,5 +17,9 @@ public interface SparePartsService {
 
     Long getOutOfStockCount();
 
-    String generateSparePartId();
+    String generateSparePartId();;
+
+    SparePartsDto getDeletedDetails(String id);
+
+    boolean SparePartIsExist(String id);
 }

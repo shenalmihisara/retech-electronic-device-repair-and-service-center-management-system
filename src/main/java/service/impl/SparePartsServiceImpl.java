@@ -65,4 +65,26 @@ public class SparePartsServiceImpl implements SparePartsService {
     public String generateSparePartId() {
         return repository.generateSparePartId();
     }
+
+    @Override
+    public SparePartsDto getDeletedDetails(String id) {
+        SparePartsEntity deletedSparePartDetails = repository.getDeletedSparePartDetails(id);
+
+        SparePartsDto sparePartsDto = new SparePartsDto();
+
+        sparePartsDto.setId(deletedSparePartDetails.getId());
+        sparePartsDto.setName(deletedSparePartDetails.getName());
+        sparePartsDto.setCategory(deletedSparePartDetails.getCategory());
+        sparePartsDto.setCompatibleDevice(deletedSparePartDetails.getCompatibleDevice());
+        sparePartsDto.setUnitPrice(deletedSparePartDetails.getUnitPrice());
+        sparePartsDto.setStockQuantity(deletedSparePartDetails.getStockQuantity());
+
+        return sparePartsDto;
+
+    }
+
+    @Override
+    public boolean SparePartIsExist(String id) {
+        return repository.SparePartIsExist(id);
+    }
 }
