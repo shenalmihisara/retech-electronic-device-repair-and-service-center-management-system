@@ -13,7 +13,7 @@ public interface SparePartsService {
 
     Long getAvailableStockCount();
 
-    Long getLowStockCCount();
+    Long getLowStockCount();
 
     Long getOutOfStockCount();
 

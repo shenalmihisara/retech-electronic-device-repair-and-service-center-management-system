@@ -33,7 +33,7 @@ public class SparePartsRepository {
         spareParts.setCategory(sparePartsDto.getCategory());
         spareParts.setCompatibleDevice(sparePartsDto.getCompatibleDevice());
         spareParts.setUnitPrice(sparePartsDto.getUnitPrice());
-        sparePartsDto.setStockQuantity(sparePartsDto.getStockQuantity());
+        spareParts.setStockQuantity(sparePartsDto.getStockQuantity());
 
         session.persist(spareParts);
         transaction.commit();

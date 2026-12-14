@@ -357,8 +357,6 @@
 
                                 <TableColumn fx:id="colStockQuantity" prefWidth="85.0" text="Stock Qty" />
 
-                                <TableColumn fx:id="colReorderLevel" prefWidth="100.0" text="Reorder Level" />
-
                                 <TableColumn fx:id="colStockStatus" prefWidth="110.0" text="Stock Status" />
 
                             </columns>

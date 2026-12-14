@@ -220,7 +220,12 @@ public class SparePartsManagementPageController implements Initializable {
 
     @FXML
     public void btnRefreshOnAction(ActionEvent actionEvent) {
-
+        loadRepairs();
+        service.generateSparePartId();
+        lblTotalParts.setText(String.valueOf(service.getAllPartsCount()));
+        lblAvailableStock.setText(String.valueOf(service.getAvailableStockCount()));
+        lblLowStock.setText(String.valueOf(service.getLowStockCount()));
+        lblOutOfStock.setText(String.valueOf(service.getOutOfStockCount()));
     }
 
     @FXML
@@ -261,12 +266,18 @@ public class SparePartsManagementPageController implements Initializable {
             if (IsAdded){
                 new Alert(Alert.AlertType.INFORMATION, "Successfully add spare parts").show();
 
+                loadRepairs();
                 txtPartId.setText(service.generateSparePartId());
                 txtPartName.clear();
                 cmbCategory.getSelectionModel().clearSelection();
+                cmbCategory.setValue("Select Category");
                 txtCompatibleDevice.clear();
                 txtUnitPrice.clear();
                 txtStockQuantity.clear();
+                lblTotalParts.setText(String.valueOf(service.getAllPartsCount()));
+                lblAvailableStock.setText(String.valueOf(service.getAvailableStockCount()));
+                lblLowStock.setText(String.valueOf(service.getLowStockCount()));
+                lblOutOfStock.setText(String.valueOf(service.getOutOfStockCount()));
             } else {
                 new Alert(Alert.AlertType.ERROR, "Failed to add spare parts").show();
             }
@@ -275,7 +286,13 @@ public class SparePartsManagementPageController implements Initializable {
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
-
+        txtPartId.setText(service.generateSparePartId());
+        txtPartName.clear();
+        cmbCategory.getSelectionModel().clearSelection();
+        cmbCategory.setValue("Select Category");
+        txtCompatibleDevice.clear();
+        txtUnitPrice.clear();
+        txtStockQuantity.clear();
     }
 
     public void loadRepairs() {
@@ -316,7 +333,7 @@ public class SparePartsManagementPageController implements Initializable {
         loadRepairs();
         lblTotalParts.setText(String.valueOf(service.getAllPartsCount()));
         lblAvailableStock.setText(String.valueOf(service.getAvailableStockCount()));
-        lblLowStock.setText(String.valueOf(service.getLowStockCCount()));
+        lblLowStock.setText(String.valueOf(service.getLowStockCount()));
         lblOutOfStock.setText(String.valueOf(service.getOutOfStockCount()));
     }
 }

@@ -52,7 +52,7 @@ public class SparePartsServiceImpl implements SparePartsService {
     }
 
     @Override
-    public Long getLowStockCCount() {
+    public Long getLowStockCount() {
         return repository.getLowStockCCount();
     }
 
