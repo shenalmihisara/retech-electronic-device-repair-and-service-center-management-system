@@ -19,7 +19,7 @@ public interface SparePartsService {
 
     String generateSparePartId();;
 
-    SparePartsDto getDeletedDetails(String id);
+    SparePartsDto getDetails(String id);
 
     boolean SparePartIsExist(String id);
 

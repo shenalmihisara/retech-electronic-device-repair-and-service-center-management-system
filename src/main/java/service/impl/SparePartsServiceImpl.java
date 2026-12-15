@@ -67,7 +67,7 @@ public class SparePartsServiceImpl implements SparePartsService {
     }
 
     @Override
-    public SparePartsDto getDeletedDetails(String id) {
+    public SparePartsDto getDetails(String id) {
         SparePartsEntity deletedSparePartDetails = repository.getDeletedSparePartDetails(id);
 
         SparePartsDto sparePartsDto = new SparePartsDto();

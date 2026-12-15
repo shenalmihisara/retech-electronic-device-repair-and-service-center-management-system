@@ -82,7 +82,7 @@ public class SparePartsDeletePageController {
         }
             if (service.SparePartIsExist(txtPartId.getText())){
 
-                SparePartsDto deletedDetails = service.getDeletedDetails(txtPartId.getText());
+                SparePartsDto deletedDetails = service.getDetails(txtPartId.getText());
 
                 lblPartId.setText(deletedDetails.getId());
                 lblPartName.setText(deletedDetails.getName());

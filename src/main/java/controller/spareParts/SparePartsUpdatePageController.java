@@ -2,13 +2,16 @@ package controller.spareParts;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import model.dto.SparePartsDto;
+import service.SparePartsService;
+import service.impl.SparePartsServiceImpl;
 
 public class SparePartsUpdatePageController {
+
+    SparePartsService service = new SparePartsServiceImpl();
 
     @FXML
     private Button btnCancel;
@@ -23,7 +26,7 @@ public class SparePartsUpdatePageController {
     private Button btnUpdate;
 
     @FXML
-    private ComboBox<?> cmbCategory;
+    private ComboBox<String> cmbCategory;
 
     @FXML
     private VBox editDetailsBox;
@@ -66,17 +69,58 @@ public class SparePartsUpdatePageController {
 
     @FXML
     void btnCancelOnAction(ActionEvent event) {
-
+        Stage stage = (Stage) btnCancel.getScene().getWindow();
+        stage.close();
     }
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+        lblPartId.setText(null);
+        lblPartName.setText(null);
+        lblCategory.setText(null);
+        lblCompatibleDevice.setText(null);
+        lblUnitPrice.setText(null);
+        lblStockQuantity.setText(null);
 
+        txtPartId.clear();
+        txtPartName.clear();
+        cmbCategory.getSelectionModel().clearSelection();
+        cmbCategory.setValue("select category");
+        txtCompatibleDevice.clear();
+        txtUnitPrice.clear();
+        txtStockQuantity.clear();
     }
 
     @FXML
     void btnGetDetailsOnAction(ActionEvent event) {
 
+        if (txtPartId == null || txtPartId.getText().trim().isEmpty()){
+            new Alert(Alert.AlertType.ERROR, "Enter spare part id").show();
+            return;
+        }
+
+        if (service.SparePartIsExist(txtPartId.getText())){
+            SparePartsDto details = service.getDetails(txtPartId.getText());
+
+            lblPartId.setText(details.getId());
+            lblPartName.setText(details.getName());
+            lblCategory.setText(details.getCategory());
+            lblCompatibleDevice.setText(details.getCompatibleDevice());
+            lblUnitPrice.setText(details.getUnitPrice());
+            lblStockQuantity.setText(String.valueOf(details.getStockQuantity()));
+
+            txtPartId.setText(details.getId());
+            txtPartName.setText(details.getName());
+            cmbCategory.getItems().addAll(
+                    "Display Parts", "Battery", "Charging Parts", "Audio Parts", "Circuit Components", "Cooling Parts",
+                    "Input Parts", "Camera Parts", "Other");
+            cmbCategory.setValue(details.getCategory());
+            txtCompatibleDevice.setText(details.getCompatibleDevice());
+            txtUnitPrice.setText(details.getUnitPrice());
+            txtStockQuantity.setText(String.valueOf(details.getStockQuantity()));
+        } else {
+            new Alert(Alert.AlertType.ERROR, "Cannot find spare part").show();
+        }
     }
 
     @FXML
