@@ -335,5 +335,6 @@ public class SparePartsManagementPageController implements Initializable {
         lblAvailableStock.setText(String.valueOf(service.getAvailableStockCount()));
         lblLowStock.setText(String.valueOf(service.getLowStockCount()));
         lblOutOfStock.setText(String.valueOf(service.getOutOfStockCount()));
+        lblPartCount.setText(String.valueOf(service.getAllPartsCount()));
     }
 }
