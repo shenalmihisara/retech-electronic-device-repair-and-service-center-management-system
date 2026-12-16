@@ -92,4 +92,11 @@ public class SparePartsServiceImpl implements SparePartsService {
     public boolean deleteSparePart(String id) {
         return repository.deleteSparePart(id);
     }
+
+    @Override
+    public boolean updateSparePart(
+            String id, String name, String category, String compatibleDevice, String unitPrice, String stockQty
+    ) {
+        return repository.updateSparePart(id, name, category, compatibleDevice, unitPrice, stockQty);
+    }
 }

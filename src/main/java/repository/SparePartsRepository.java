@@ -119,4 +119,33 @@ public class SparePartsRepository {
 
         return row > 0;
     }
+
+    public boolean updateSparePart(
+            String id, String name, String category, String compatibleDevice, String unitPrice, String stockQuantity
+    ) {
+        Session session = HibernateUtill.getSession();
+
+        Transaction transaction = session.beginTransaction();
+
+        String HQL = "UPDATE SparePartsEntity SET " +
+                "name = :name, " +
+                "category = :category, " +
+                "compatibleDevice = :compatibleDevice," +
+                "unitPrice = :unitPrice, " +
+                "stockQuantity = :stockQuantity " +
+                "WHERE id = :id";
+
+        int row = session.createMutationQuery(HQL)
+                .setParameter("id", id)
+                .setParameter("name", name)
+                .setParameter("category", category)
+                .setParameter("compatibleDevice", compatibleDevice)
+                .setParameter("unitPrice", unitPrice)
+                .setParameter("stockQuantity", stockQuantity)
+                .executeUpdate();
+
+        transaction.commit();
+
+        return row > 0;
+    }
 }

@@ -125,7 +125,35 @@ public class SparePartsUpdatePageController {
 
     @FXML
     void btnUpdateOnAction(ActionEvent event) {
+        boolean isUpdated = service.updateSparePart(
+                txtPartId.getText(),
+                txtPartName.getText(),
+                cmbCategory.getValue(),
+                txtCompatibleDevice.getText(),
+                txtUnitPrice.getText(),
+                txtStockQuantity.getText()
+        );
 
+        if (isUpdated){
+            new Alert(Alert.AlertType.INFORMATION, "Successfully update spare part").show();
+
+            lblPartId.setText(null);
+            lblPartName.setText(null);
+            lblCategory.setText(null);
+            lblCompatibleDevice.setText(null);
+            lblUnitPrice.setText(null);
+            lblStockQuantity.setText(null);
+
+            txtPartId.clear();
+            txtPartName.clear();
+            cmbCategory.getSelectionModel().clearSelection();
+            cmbCategory.setValue("select category");
+            txtCompatibleDevice.clear();
+            txtUnitPrice.clear();
+            txtStockQuantity.clear();
+        }else {
+            new Alert(Alert.AlertType.ERROR, "Failed to update spare part").show();
+        }
     }
 
 }

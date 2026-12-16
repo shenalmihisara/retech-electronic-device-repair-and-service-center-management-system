@@ -24,4 +24,6 @@ public interface SparePartsService {
     boolean SparePartIsExist(String id);
 
     boolean deleteSparePart(String id);
+
+    boolean updateSparePart(String id, String name, String category, String compatibleDevice, String unitPrice, String stockQty);
 }

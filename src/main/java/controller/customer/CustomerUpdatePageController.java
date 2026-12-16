@@ -98,7 +98,7 @@ public class CustomerUpdatePageController {
         );
 
         if (isUpdate){
-            new Alert(Alert.AlertType.INFORMATION, "Sucesfully update customer").show();
+            new Alert(Alert.AlertType.INFORMATION, "Successfully update customer").show();
 
             txtId.clear();
             txtName.clear();
