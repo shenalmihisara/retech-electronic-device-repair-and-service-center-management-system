@@ -14,7 +14,7 @@ public class SparePartsEntity {
     private String category;
     private String compatibleDevice;
     private String unitPrice;
-    private String stockQuantity;
+    private Integer stockQuantity;
 
     public String getId() {
         return id;
@@ -56,15 +56,15 @@ public class SparePartsEntity {
         this.unitPrice = unitPrice;
     }
 
-    public String getStockQuantity() {
+    public Integer getStockQuantity() {
         return stockQuantity;
     }
 
-    public void setStockQuantity(String stockQuantity) {
+    public void setStockQuantity(Integer stockQuantity) {
         this.stockQuantity = stockQuantity;
     }
 
-    public SparePartsEntity(String id, String name, String category, String compatibleDevice, String unitPrice, String stockQuantity) {
+    public SparePartsEntity(String id, String name, String category, String compatibleDevice, String unitPrice, Integer stockQuantity) {
         this.id = id;
         this.name = name;
         this.category = category;
