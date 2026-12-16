@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../css/sparePartsManagement.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.spareParts.SparePartsManagementPage">
+<BorderPane minHeight="650.0" minWidth="1000.0" prefHeight="750.0" prefWidth="1200.0" styleClass="root" stylesheets="@../css/sparePartsManagement.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.spareParts.SparePartsManagementPageController">
 
     <!-- ================= SIDEBAR ================= -->
 
@@ -182,7 +182,7 @@
 
                             <Label styleClass="stat-title" text="LOW STOCK" />
 
-                            <Label fx:id="lblLowStock" styleClass="stat-number low-stock-number" text="0" />
+                            <Label fx:id="lblLowStock" styleClass="stat-number" text="0" />
 
                             <Label styleClass="stat-description" text="Parts need restocking" />
                         </VBox>
@@ -191,7 +191,7 @@
 
                             <Label styleClass="stat-title" text="OUT OF STOCK" />
 
-                            <Label fx:id="lblOutOfStock" styleClass="stat-number out-stock-number" text="0" />
+                            <Label fx:id="lblOutOfStock" styleClass="stat-number" text="0" />
 
                             <Label styleClass="stat-description" text="Currently unavailable" />
                         </VBox>
@@ -335,7 +335,7 @@
 
                             <Button fx:id="btnSearch" onAction="#btnSearchOnAction" styleClass="primary-button" text="Search" />
 
-                            <Button fx:id="btnClearSearch" onAction="#btnClearSearchOnAction" styleClass="clear-button" text="Clear" />
+                            <Button fx:id="btnRefresh" onAction="#btnRefreshOnAction" styleClass="clear-button" text="Refresh" />
 
                         </HBox>
 
@@ -356,8 +356,6 @@
                                 <TableColumn fx:id="colUnitPrice" prefWidth="115.0" text="Unit Price (LKR)" />
 
                                 <TableColumn fx:id="colStockQuantity" prefWidth="85.0" text="Stock Qty" />
-
-                                <TableColumn fx:id="colReorderLevel" prefWidth="100.0" text="Reorder Level" />
 
                                 <TableColumn fx:id="colStockStatus" prefWidth="110.0" text="Stock Status" />
 
