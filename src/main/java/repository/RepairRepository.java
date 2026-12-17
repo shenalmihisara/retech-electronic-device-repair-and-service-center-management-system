@@ -46,10 +46,10 @@ public class RepairRepository {
                 .setMaxResults(1)
                 .uniqueResult();
 
-        if (lastId == null){
+        if (lastId == null) {
             return "R001";
         }
-        if (!lastId.matches("R\\d+")){
+        if (!lastId.matches("R\\d+")) {
             throw new IllegalStateException("Invalide customer id in database: " + lastId);
         }
         int number = Integer.parseInt(lastId.substring(1));
@@ -96,7 +96,7 @@ public class RepairRepository {
 
         RepairEntity findId = session.find(RepairEntity.class, repairId);
 
-        if (findId != null){
+        if (findId != null) {
             findId.setRepairStatus(String.valueOf(status));
         }
 
@@ -123,5 +123,24 @@ public class RepairRepository {
 
         return session.createQuery("SELECT COUNT(r) FROM RepairEntity r WHERE r.repairStatus = 'Completed'", Long.class)
                 .getSingleResult();
+    }
+
+    public List<String> searchCustomer(String name) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT c.name FROM CustomerEntity c WHERE LOWER(c.name) LIKE :name",
+                        String.class)
+                .setParameter("name", "%" + name.toLowerCase() + "%")
+                .getResultList();
+
+    }
+
+    public List<String> searchSpareparts(String name) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT s.name FROM SparePartsEntity s WHERE LOWER(s.name) LIKE :name",
+                        String.class)
+                .setParameter("name", "%" + name.toLowerCase() + "%")
+                .getResultList();
     }
 }

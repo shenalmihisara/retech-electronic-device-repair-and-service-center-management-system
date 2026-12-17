@@ -1,7 +1,9 @@
 package service.impl;
 
+import db.HibernateUtill;
 import model.dto.RepairDto;
 import model.entity.RepairEntity;
+import org.hibernate.Session;
 import repository.CustomerRepository;
 import repository.RepairRepository;
 import repository.SparePartsRepository;
@@ -12,34 +14,32 @@ import java.util.List;
 
 public class RepairServiceImpl implements RepairService {
 
-    RepairRepository repairRepository = new RepairRepository();
-    CustomerRepository customerRepository = new CustomerRepository();
-    SparePartsRepository sparePartsRepository = new SparePartsRepository();
+    RepairRepository repository = new RepairRepository();
 
 
     @Override
     public boolean registerRepairs(RepairDto repairDto) {
-        return repairRepository.registerRepairs(repairDto);
+        return repository.registerRepairs(repairDto);
     }
 
     @Override
     public String genarateRepairId() {
-        return repairRepository.generateRepairId();
+        return repository.generateRepairId();
     }
 
     @Override
     public List<String> searchCustomer(String newValue) {
-        return customerRepository.searchCustomer(newValue);
+        return repository.searchCustomer(newValue);
     }
 
     @Override
     public List<String> searchSpareParts(String newValue) {
-        return sparePartsRepository.searchSpareparts(newValue);
+        return repository.searchSpareparts(newValue);
     }
 
     @Override
     public List<RepairDto> getAllCustomer() {
-        List<RepairEntity> allRepairs = repairRepository.getAllCustomer();
+        List<RepairEntity> allRepairs = repository.getAllCustomer();
         List<RepairDto> repairDtoList = new ArrayList<>();
 
         for (RepairEntity repair : allRepairs){
@@ -61,12 +61,12 @@ public class RepairServiceImpl implements RepairService {
 
     @Override
     public Long getRepairCount() {
-        return repairRepository.getRepairCount();
+        return repository.getRepairCount();
     }
 
     @Override
     public RepairDto searchRepairDetails(String id) {
-        RepairEntity repair = repairRepository.searchRepairDetails(id);
+        RepairEntity repair = repository.searchRepairDetails(id);
         RepairDto repairDto = new RepairDto();
 
         repairDto.setCustomer(repair.getCustomer());
@@ -79,26 +79,26 @@ public class RepairServiceImpl implements RepairService {
 
     @Override
     public boolean repairIsExist(String id) {
-        return repairRepository.repairIsExist(id);
+        return repository.repairIsExist(id);
     }
 
     @Override
     public boolean updateStatus(String status, String RepairId) {
-        return repairRepository.updateStatus(status, RepairId);
+        return repository.updateStatus(status, RepairId);
     }
 
     @Override
     public Long getRecivedRepairCount() {
-        return repairRepository.getRecivedRepairCount();
+        return repository.getRecivedRepairCount();
     }
 
     @Override
     public Long getInProgressRepairCount() {
-        return repairRepository.getInProgressRepairCount();
+        return repository.getInProgressRepairCount();
     }
 
     @Override
     public Long getCompleatedRepairCount() {
-        return repairRepository.getCompleatedRepairCount();
+        return repository.getCompleatedRepairCount();
     }
 }
