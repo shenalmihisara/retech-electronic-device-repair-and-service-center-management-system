@@ -1,6 +1,7 @@
 package db;
 
 import model.entity.CustomerEntity;
+import model.entity.PaymentEntity;
 import model.entity.RepairEntity;
 import model.entity.SparePartsEntity;
 import org.hibernate.Session;
@@ -13,6 +14,7 @@ public class HibernateUtill {
                     .addAnnotatedClass(CustomerEntity.class)
                     .addAnnotatedClass(RepairEntity.class)
                     .addAnnotatedClass(SparePartsEntity.class)
+                    .addAnnotatedClass(PaymentEntity.class)
                     .buildSessionFactory();
 
     public static Session getSession() {

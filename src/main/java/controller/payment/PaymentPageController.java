@@ -2,6 +2,7 @@ package controller.payment;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -9,8 +10,15 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import scean.SceanManager;
+import service.PaymentService;
+import service.impl.PaymentServiceImpl;
 
-public class PaymentPageController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class PaymentPageController implements Initializable {
+
+    PaymentService service = new PaymentServiceImpl();
 
     @FXML
     private Button btnCalculate;
@@ -67,7 +75,7 @@ public class PaymentPageController {
     private ComboBox<?> cmbPaymentMethod;
 
     @FXML
-    private ComboBox<?> cmbRepair;
+    private ComboBox<String> cmbRepair;
 
     @FXML
     private TableColumn<?, ?> colLineTotal;
@@ -191,7 +199,6 @@ public class PaymentPageController {
 
     @FXML
     void btnLoadRepairOnAction(ActionEvent event) {
-        SceanManager.switchPage("/view/repair/repair_management_page.fxml");
     }
 
     @FXML
@@ -225,4 +232,8 @@ public class PaymentPageController {
         SceanManager.switchPage("/view/spareParts/spare_parts_management_page.fxml");
     }
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        cmbRepair.getItems().addAll(service.loadRepairs());
+    }
 }
