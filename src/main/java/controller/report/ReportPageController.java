@@ -155,7 +155,7 @@ public class ReportPageController {
 
     @FXML
     void btnLogoutOnAction(ActionEvent event) {
-
+        SceanManager.switchPage("/view/login/Login_page.fxml");
     }
 
     @FXML

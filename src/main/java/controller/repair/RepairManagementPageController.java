@@ -124,6 +124,7 @@ public class RepairManagementPageController implements Initializable {
 
     @FXML
     void btnLogoutOnAction(ActionEvent event) {
+        SceanManager.switchPage("/view/login/Login_page.fxml");
     }
 
     @FXML

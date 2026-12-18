@@ -123,6 +123,7 @@ public class CustomerManagementPageController implements Initializable {
 
     @FXML
     void btnLogoutOnAction(ActionEvent event) {
+        SceanManager.switchPage("/view/login/Login_page.fxml");
     }
 
     @FXML
