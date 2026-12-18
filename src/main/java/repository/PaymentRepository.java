@@ -19,4 +19,19 @@ public class PaymentRepository {
                 .setParameter("repairStatus", "Completed")
                 .getResultList();
     }
+
+    public RepairEntity getRepairDetails(String repairId) {
+        Session session = HibernateUtill.getSession();
+
+        return session.find(RepairEntity.class, repairId);
+    }
+
+    public Integer getCustomerPhone(String customerName) {
+        Session session = HibernateUtill.getSession();
+
+        return session.createQuery("SELECT c.phoneNum FROM CustomerEntity c WHERE c.name = :name", Integer.class)
+                .setParameter("name", customerName)
+                .setMaxResults(1)
+                .uniqueResult();
+    }
 }

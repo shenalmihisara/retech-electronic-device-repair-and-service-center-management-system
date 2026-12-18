@@ -1,14 +1,19 @@
+
 package controller.payment;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+
+import model.dto.PaymentPartDto;
+import model.dto.RepairDto;
 import scean.SceanManager;
 import service.PaymentService;
 import service.impl.PaymentServiceImpl;
@@ -19,6 +24,9 @@ import java.util.ResourceBundle;
 public class PaymentPageController implements Initializable {
 
     PaymentService service = new PaymentServiceImpl();
+
+    private String selectedRepairId;
+    private String customerName;
 
     @FXML
     private Button btnCalculate;
@@ -72,25 +80,10 @@ public class PaymentPageController implements Initializable {
     private Button btnSpearParts;
 
     @FXML
-    private ComboBox<?> cmbPaymentMethod;
+    private ComboBox<String> cmbPaymentMethod;
 
     @FXML
     private ComboBox<String> cmbRepair;
-
-    @FXML
-    private TableColumn<?, ?> colLineTotal;
-
-    @FXML
-    private TableColumn<?, ?> colPartId;
-
-    @FXML
-    private TableColumn<?, ?> colPartName;
-
-    @FXML
-    private TableColumn<?, ?> colQuantity;
-
-    @FXML
-    private TableColumn<?, ?> colUnitPrice;
 
     @FXML
     private Label lblBrand;
@@ -150,7 +143,7 @@ public class PaymentPageController implements Initializable {
     private Label lblTechnician;
 
     @FXML
-    private TableView<?> tblPartsUsed;
+    private TableView<PaymentPartDto> tblPartsUsed;
 
     @FXML
     private TextField txtAmountPaid;
@@ -160,6 +153,7 @@ public class PaymentPageController implements Initializable {
 
     @FXML
     private TextField txtTopSearch;
+
 
     @FXML
     void btnCalculateOnAction(ActionEvent event) {
@@ -190,6 +184,8 @@ public class PaymentPageController implements Initializable {
 
     @FXML
     void btnExportPDFOnAction(ActionEvent event) {
+        new Alert(Alert.AlertType.INFORMATION,
+                "Export PDF is not added yet").show();
     }
 
     @FXML
@@ -199,6 +195,38 @@ public class PaymentPageController implements Initializable {
 
     @FXML
     void btnLoadRepairOnAction(ActionEvent event) {
+
+        String selectedRepair = cmbRepair.getValue();
+
+        if (selectedRepair == null || selectedRepair.isBlank()) {
+            new Alert(Alert.AlertType.WARNING,
+                    "Please select a repair").show();
+            return;
+        }
+
+        selectedRepairId = selectedRepair.split(" - ")[0];
+
+        RepairDto repair = service.getRepairDetails(selectedRepairId);
+
+        if (repair == null) {
+            new Alert(Alert.AlertType.ERROR,
+                    "Repair not found").show();
+            return;
+        }
+
+        customerName = repair.getCustomer();
+
+        lblRepairId.setText(repair.getId());
+        lblCustomerName.setText(repair.getCustomer());
+        lblCustomerPhone.setText(service.getCustomerPhone(repair.getCustomer()));
+        lblReceivedDate.setText(repair.getReceivedDate());
+        lblDeviceType.setText(repair.getDeviceType());
+        lblBrand.setText(repair.getBrand());
+        lblModel.setText(repair.getDeviceModel());
+        lblTechnician.setText(repair.getAssignedTechnion());
+        lblRepairStatus.setText(repair.getRepairStatus());
+
+        txtServiceCharge.setText(repair.getServiceCharge());
     }
 
     @FXML
@@ -221,6 +249,7 @@ public class PaymentPageController implements Initializable {
 
     @FXML
     void btnReportsOnAction(ActionEvent event) {
+        SceanManager.switchPage("/view/report/report_page.fxml");
     }
 
     @FXML
