@@ -2,7 +2,7 @@ package model.dto;
 
 import java.time.LocalDate;
 
-public class PaymentDto {
+public class  PaymentDto {
 
     private String invoiceId;
     private String repairId;

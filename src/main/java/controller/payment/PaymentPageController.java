@@ -8,10 +8,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+import model.dto.PaymentDto;
 import model.dto.PaymentPartDto;
 import model.dto.RepairDto;
 import scean.SceanManager;
@@ -155,8 +155,45 @@ public class PaymentPageController implements Initializable {
     private TextField txtTopSearch;
 
 
+    private double partsTotal;
+    private double serviceCharge;
+    private double grandTotal;
+    private double amountPaid;
+    private double balance;
+
     @FXML
-    void btnCalculateOnAction(ActionEvent event) {
+    boolean btnCalculateOnAction(ActionEvent event) {
+        if (selectedRepairId == null) {
+            new Alert(Alert.AlertType.WARNING, "Please load a repair first").show();
+            return false;
+        }
+        try {
+            serviceCharge = Double.parseDouble(txtServiceCharge.getText().trim());
+
+            String paidText = txtAmountPaid.getText().trim();
+            amountPaid = paidText.isEmpty() ? 0 : Double.parseDouble(paidText);
+        } catch (NumberFormatException e) {
+            new Alert(Alert.AlertType.ERROR, "Service charge and amount paid must be numbers").show();
+            return false;
+        }
+
+        grandTotal = partsTotal + serviceCharge;
+        balance = Math.max(amountPaid - grandTotal, 0);
+
+        lblSummaryParts.setText(String.valueOf(partsTotal));
+        lblSummaryService.setText(String.valueOf(serviceCharge));
+        lblPaidAmount.setText("LKR " + amountPaid);
+        lblGrandTotal.setText("LKR " + grandTotal);
+        lblChange.setText("LKR " + balance);
+
+        if (amountPaid >= grandTotal) {
+            lblPaymentStatus.setText("Paid");
+            lblPaymentStatus.getStyleClass().setAll("status-paid");
+        } else {
+            lblPaymentStatus.setText("Pending");
+            lblPaymentStatus.getStyleClass().setAll("status-pending");
+        }
+        return true;
     }
 
     @FXML
@@ -264,5 +301,6 @@ public class PaymentPageController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         cmbRepair.getItems().addAll(service.loadRepairs());
+        cmbPaymentMethod.getItems().addAll("Cash", "Card", "Bank Transfer");
     }
 }
