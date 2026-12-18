@@ -1,0 +1,138 @@
+
+/* Main Background */
+.login-background {
+    -fx-background-color: #080D16;
+}
+
+/* Login Card */
+.login-card {
+    -fx-background-color: #0D1523;
+    -fx-background-radius: 18px;
+    -fx-border-color: #1E293B;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-max-width: 420px;
+}
+
+/* Logo */
+.logo-box {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 14px;
+    -fx-min-width: 65px;
+    -fx-max-width: 65px;
+    -fx-min-height: 65px;
+    -fx-max-height: 65px;
+}
+
+.logo-text {
+    -fx-text-fill: white;
+    -fx-font-size: 35px;
+    -fx-font-weight: bold;
+}
+
+/* Application Name */
+.app-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* Welcome Section */
+.welcome-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.welcome-description {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+}
+
+/* Input Labels */
+.field-label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Input Fields */
+.login-input {
+    -fx-background-color: #080D16;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #64748B;
+    -fx-border-color: #263449;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-pref-height: 55px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 12px;
+    -fx-font-size: 13px;
+}
+
+.login-input:focused {
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5px;
+}
+
+/* Remember Me */
+.remember-checkbox {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+}
+
+.remember-checkbox .box {
+    -fx-background-color: #080D16;
+    -fx-border-color: #475569;
+    -fx-border-radius: 3px;
+}
+
+.remember-checkbox:selected .box {
+    -fx-background-color: #2563EB;
+    -fx-border-color: #2563EB;
+}
+
+.remember-checkbox:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Login Button */
+.login-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.login-button:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+/* Error Message */
+.message-label {
+    -fx-text-fill: #EF4444;
+    -fx-font-size: 12px;
+}
+
+/* Footer */
+.footer-title {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+}
+
+.footer-version {
+    -fx-text-fill: #475569;
+    -fx-font-size: 10px;
+}

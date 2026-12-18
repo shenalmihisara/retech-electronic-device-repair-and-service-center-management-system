@@ -11,7 +11,7 @@ public class Starter extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         SceanManager.setStage(stage);
-        SceanManager.switchPage("/view/mainDashboard/Main_Dashboard_Page.fxml");
+        SceanManager.switchPage("/view/login/Login_page.fxml");
         HibernateUtill.getSession();
     }
 }

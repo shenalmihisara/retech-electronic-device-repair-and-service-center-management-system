@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1100.0" styleClass="login-background" stylesheets="@../css/loginPage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.login.LoginPageController">
+
+    <children>
+
+        <VBox alignment="CENTER" maxWidth="420" spacing="25" styleClass="login-card" AnchorPane.bottomAnchor="40.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="40.0">
+
+            <padding>
+                <Insets bottom="40" left="45" right="45" top="40" />
+            </padding>
+
+            <!-- Logo -->
+            <StackPane styleClass="logo-box">
+                <children>
+                    <Label styleClass="logo-text" text="R" />
+                </children>
+            </StackPane>
+
+            <!-- Application Name -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label styleClass="app-title" text="ReTech" />
+                <Label styleClass="app-subtitle" text="SERVICE MANAGEMENT SYSTEM" />
+            </VBox>
+
+            <!-- Login Form -->
+            <VBox spacing="18">
+
+                <VBox spacing="5">
+                    <Label styleClass="welcome-title" text="Welcome Back" />
+                    <Label styleClass="welcome-description" text="Sign in to continue to your dashboard" />
+                </VBox>
+
+                <!-- Username -->
+                <VBox spacing="8">
+                    <Label styleClass="field-label" text="Username" />
+
+                    <TextField fx:id="txtUsername" minHeight="40.0" prefHeight="45.0" promptText="Enter your username" styleClass="login-input" />
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="8">
+                    <Label styleClass="field-label" text="Password" />
+
+                    <PasswordField fx:id="txtPassword" minHeight="40.0" prefHeight="45" promptText="Enter your password" styleClass="login-input" />
+                </VBox>
+
+                <!-- Remember Me -->
+                <CheckBox fx:id="chkRememberMe" styleClass="remember-checkbox" text="Remember me" />
+
+                <!-- Login Button -->
+                <Button fx:id="btnLogin" maxWidth="Infinity" onAction="#btnLoginOnAction" prefHeight="48" styleClass="login-button" text="SIGN IN" />
+
+                <Label fx:id="lblMessage" styleClass="message-label" wrapText="true" />
+
+            </VBox>
+
+            <!-- Footer -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label styleClass="footer-title" text="ReTech Management System" />
+                <Label styleClass="footer-version" text="Version 1.0.0" />
+            </VBox>
+
+        </VBox>
+
+    </children>
+</AnchorPane>
