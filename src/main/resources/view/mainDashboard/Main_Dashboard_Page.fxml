@@ -177,9 +177,9 @@
 
                             </HBox>
 
-                            <Label styleClass="stat-number" text="1,248" />
+                            <Label fx:id="lblTotalRepairs" styleClass="stat-number" text="0" />
 
-                            <Label styleClass="stat-positive" text="+12.5%  from last month" />
+                            <Label styleClass="stat-description" text="All registered repairs" />
 
                         </VBox>
 
@@ -197,7 +197,7 @@
 
                             </HBox>
 
-                            <Label styleClass="stat-number" text="186" />
+                            <Label fx:id="lblPendingRepairs" styleClass="stat-number" text="0" />
 
                             <Label styleClass="stat-description" text="Currently waiting" />
 
@@ -217,9 +217,9 @@
 
                             </HBox>
 
-                            <Label styleClass="stat-number" text="984" />
+                            <Label fx:id="lblCompletedRepairs" styleClass="stat-number" text="0" />
 
-                            <Label styleClass="stat-positive" text="+8.2%  from last month" />
+                            <Label styleClass="stat-description" text="Completed and delivered" />
 
                         </VBox>
 
@@ -237,14 +237,14 @@
 
                             </HBox>
 
-                            <Label styleClass="stat-number" text="752" />
+                            <Label fx:id="lblTotalCustomers" styleClass="stat-number" text="0" />
 
                             <Label styleClass="stat-description" text="Registered customers" />
 
                         </VBox>
-                  <rowConstraints>
-                     <RowConstraints />
-                  </rowConstraints>
+                        <rowConstraints>
+                            <RowConstraints />
+                        </rowConstraints>
 
                     </GridPane>
 
@@ -308,7 +308,7 @@
 
                                 <Region HBox.hgrow="ALWAYS" />
 
-                                <Label styleClass="legend-value" text="186" />
+                                <Label fx:id="lblLegendPending" styleClass="legend-value" text="0" />
 
                             </HBox>
 
@@ -322,7 +322,7 @@
 
                                 <Region HBox.hgrow="ALWAYS" />
 
-                                <Label styleClass="legend-value" text="984" />
+                                <Label fx:id="lblLegendCompleted" styleClass="legend-value" text="0" />
 
                             </HBox>
 
@@ -336,7 +336,7 @@
 
                                 <Region HBox.hgrow="ALWAYS" />
 
-                                <Label styleClass="legend-value" text="78" />
+                                <Label fx:id="lblLegendInProgress" styleClass="legend-value" text="0" />
 
                             </HBox>
 
