@@ -1,0 +1,94 @@
+
+.root {
+    -fx-background-color: #080D16;
+    -fx-font-family: "Segoe UI";
+}
+
+.page-title {
+    -fx-text-fill: white;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #93C5FD;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: #111C2E;
+    -fx-border-color: #263750;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #64748B;
+    -fx-pref-height: 38px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #2563EB;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: #111C2E;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #111C2E;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #2563EB;
+}
+
+.search-button, .update-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.search-button {
+    -fx-pref-width: 100px;
+}
+
+.update-button {
+    -fx-pref-height: 42px;
+}
+
+.search-button:hover, .update-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+/* ==============================
+   CANCEL BUTTON
+============================== */
+
+.cancel-button {
+    -fx-background-color: #263E60;
+    -fx-text-fill: #D6E3F5;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 20px;
+
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #344F73;
+}
+
+.cancel-button:pressed {
+    -fx-background-color: #1E3354;
+}

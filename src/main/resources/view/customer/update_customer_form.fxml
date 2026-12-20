@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="750.0" prefWidth="650.0" stylesheets="@../css/customer-update.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customer.CustomerUpdatePageController">
+
+    <children>
+
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+
+            <content>
+
+                <VBox spacing="20">
+
+                    <padding>
+                        <Insets bottom="30" left="40" right="40" top="30" />
+                    </padding>
+
+                    <!-- HEADER -->
+                    <VBox spacing="6">
+
+                        <Label styleClass="heading" text="Update Customer" />
+
+                        <Label styleClass="subtitle" text="Modify existing customer information" />
+
+                    </VBox>
+
+                    <!-- CUSTOMER ID -->
+                    <VBox spacing="7">
+
+                        <Label styleClass="field-label" text="Customer ID" />
+
+                        <TextField fx:id="txtId" promptText="Enter Customer ID" styleClass="input-field" />
+                  <Button fx:id="btnGetDetails" onAction="#btnGetDetailsOnAction" styleClass="cancel-button" text="Get Details" />
+
+                    </VBox>
+
+                    <!-- CUSTOMER DETAILS -->
+                    <VBox fx:id="customerDetailsBox" managed="true" spacing="15" styleClass="form-card" visible="true">
+
+                        <Label styleClass="section-heading" text="Customer Details" />
+
+                        <GridPane hgap="20" vgap="18">
+
+                            <columnConstraints>
+
+                                <ColumnConstraints percentWidth="35" />
+
+                                <ColumnConstraints percentWidth="65" />
+
+                            </columnConstraints>
+
+                            <Label styleClass="field-label" text="Customer ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                            <Label fx:id="lblId" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+
+                            <Label styleClass="field-label" text="Customer Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                            <Label fx:id="lblName" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+
+                            <Label styleClass="field-label" text="Email Address" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                            <Label fx:id="lblEmail" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+
+                            <Label styleClass="field-label" text="Phone Number" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                            <Label fx:id="lblPhoneNumber" styleClass="detail-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+
+                            <Label styleClass="field-label" text="Address" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+
+                            <Label fx:id="lblAddress" styleClass="detail-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+
+                        </GridPane>
+
+                    </VBox>
+
+                    <!-- EDIT CUSTOMER DETAILS -->
+                    <VBox fx:id="editDetailsBox" managed="true" spacing="17" styleClass="form-card" visible="true">
+
+                        <Label styleClass="section-heading" text="Edit Customer Details" />
+
+                        <!-- NAME -->
+                        <VBox spacing="7">
+
+                            <Label styleClass="field-label" text="Customer Name" />
+
+                            <TextField fx:id="txtName" promptText="Enter customer name" styleClass="input-field" />
+
+                        </VBox>
+
+                        <!-- EMAIL -->
+                        <VBox spacing="7">
+
+                            <Label styleClass="field-label" text="Email Address" />
+
+                            <TextField fx:id="txtEmail" promptText="Enter email address" styleClass="input-field" />
+
+                        </VBox>
+
+                        <!-- PHONE -->
+                        <VBox spacing="7">
+
+                            <Label styleClass="field-label" text="Phone Number" />
+
+                            <TextField fx:id="txtPhoneNumber" promptText="Enter phone number" styleClass="input-field" />
+
+                        </VBox>
+
+                        <!-- ADDRESS -->
+                        <VBox spacing="7">
+
+                            <Label text="Address" />
+
+                            <TextArea fx:id="txtAddress" prefHeight="80" promptText="Enter customer address" styleClass="input-field" wrapText="true" />
+
+                        </VBox>
+
+                        <!-- BUTTONS -->
+                        <HBox alignment="CENTER_RIGHT" spacing="12">
+
+                            <Button fx:id="btnCancel" onAction="#cancelUpdate" styleClass="cancel-button" text="Cancel" />
+
+                            <Button fx:id="btnUpdate" onAction="#updateCustomer" styleClass="update-button" text="Update Customer" />
+
+                        </HBox>
+
+                    </VBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </children>
+
+</AnchorPane>

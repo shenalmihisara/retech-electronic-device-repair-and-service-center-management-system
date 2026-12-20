@@ -1,0 +1,544 @@
+
+/* =========================================================
+   RETECH - REPAIR MANAGEMENT PAGE
+   Theme: Dark Navy + Professional Blue
+========================================================= */
+
+
+/* =========================================================
+   01. GLOBAL
+========================================================= */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #080D16;
+}
+
+BorderPane {
+    -fx-background-color: #080D16;
+}
+
+
+/* =========================================================
+   02. SIDEBAR
+========================================================= */
+
+.sidebar {
+    -fx-background-color: #0D1523;
+    -fx-pref-width: 245px;
+    -fx-min-width: 220px;
+    -fx-border-color: transparent #1E293B transparent transparent;
+}
+
+.logo-box {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 10;
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+    -fx-alignment: CENTER;
+}
+
+.logo-text {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+.menu-heading {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 8 6 8;
+}
+
+
+/* =========================================================
+   03. SIDEBAR NAVIGATION
+========================================================= */
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-pref-height: 43px;
+}
+
+.nav-button:hover {
+    -fx-background-color: #172438;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-button:pressed {
+    -fx-background-color: #1D3B68;
+}
+
+.nav-button-active {
+    -fx-background-color: #1D3B68;
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-pref-height: 43px;
+}
+
+.nav-button-active:hover {
+    -fx-background-color: #254B80;
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F87171;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #351C27;
+}
+
+.sidebar-footer {
+    -fx-padding: 15 5 0 5;
+    -fx-border-color: #26364B transparent transparent transparent;
+}
+
+.footer-title {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.footer-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 9px;
+}
+
+
+/* =========================================================
+   04. CENTER CONTENT / SCROLL PANE
+========================================================= */
+
+.content-scroll {
+    -fx-background-color: #080D16;
+    -fx-background: #080D16;
+    -fx-border-color: transparent;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: #080D16;
+}
+
+.content-scroll .scroll-bar:vertical {
+    -fx-background-color: #080D16;
+    -fx-pref-width: 7px;
+}
+
+.content-scroll .scroll-bar:horizontal {
+    -fx-background-color: #080D16;
+    -fx-pref-height: 7px;
+}
+
+.content-scroll .scroll-bar .thumb {
+    -fx-background-color: #26364B;
+    -fx-background-radius: 10;
+}
+
+.content-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: #2563EB;
+}
+
+.content-scroll .scroll-bar .track {
+    -fx-background-color: #080D16;
+}
+
+.content-scroll .scroll-bar .increment-button,
+.content-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.content-scroll .scroll-bar .increment-arrow,
+.content-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+.content-scroll .corner {
+    -fx-background-color: #080D16;
+}
+
+.content-area {
+    -fx-background-color: #080D16;
+}
+
+
+/* =========================================================
+   05. TOP BAR
+========================================================= */
+
+.page-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+}
+
+.search-field {
+    -fx-background-color: #111C2D;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #64748B;
+    -fx-border-color: #26364B;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 11 13;
+    -fx-font-size: 12px;
+}
+
+.search-field:focused {
+    -fx-border-color: #2563EB;
+    -fx-background-color: #0D192B;
+}
+
+.profile-box {
+    -fx-background-color: transparent;
+    -fx-padding: 5 8;
+}
+
+.profile-avatar {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 50%;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+}
+
+.profile-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.profile-role {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10px;
+}
+
+.icon-button {
+    -fx-background-color: #111C2D;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 16px;
+    -fx-border-color: #26364B;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: #1D3B68;
+    -fx-text-fill: #FFFFFF;
+}
+
+
+/* =========================================================
+   06. PAGE HEADING
+========================================================= */
+
+.section-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+
+/* =========================================================
+   07. STATISTICS CARDS
+========================================================= */
+
+.panel {
+    -fx-background-color: #111C2D;
+    -fx-background-radius: 12;
+    -fx-border-color: #26364B;
+    -fx-border-radius: 12;
+}
+
+.panel:hover {
+    -fx-border-color: #35527A;
+}
+
+.stat-title {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.stat-number {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.stat-description {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10px;
+}
+
+
+/* =========================================================
+   08. REPAIR TABLE PANEL
+========================================================= */
+
+.section-tag {
+    -fx-background-color: #173B61;
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 12;
+    -fx-background-radius: 15;
+}
+
+
+/* =========================================================
+   09. FILTER COMBO BOX
+========================================================= */
+
+.input-field {
+    -fx-background-color: #0B1422;
+    -fx-border-color: #26364B;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-font-size: 12px;
+}
+
+.input-field:focused {
+    -fx-border-color: #2563EB;
+}
+
+.input-field .list-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #111C2D;
+    -fx-border-color: #26364B;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #111C2D;
+    -fx-text-fill: #FFFFFF;
+    -fx-padding: 9 12;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #1D3B68;
+}
+
+
+/* =========================================================
+   10. TABLE VIEW
+========================================================= */
+
+.repair-table {
+    -fx-background-color: #111C2D;
+    -fx-background-radius: 8;
+    -fx-border-color: #26364B;
+    -fx-border-radius: 8;
+    -fx-table-cell-border-color: #26364B;
+    -fx-padding: 0;
+}
+
+.repair-table .column-header-background {
+    -fx-background-color: #172438;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.repair-table .column-header {
+    -fx-background-color: #172438;
+    -fx-border-color: transparent transparent #26364B transparent;
+    -fx-size: 45px;
+}
+
+.repair-table .column-header .label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.repair-table .table-cell {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 11px;
+    -fx-padding: 12 10;
+    -fx-border-color: transparent transparent #26364B transparent;
+}
+
+.repair-table .table-row-cell {
+    -fx-background-color: #111C2D;
+    -fx-cell-size: 43px;
+}
+
+.repair-table .table-row-cell:odd {
+    -fx-background-color: #0F1A2A;
+}
+
+.repair-table .table-row-cell:hover {
+    -fx-background-color: #172438;
+}
+
+.repair-table .table-row-cell:selected {
+    -fx-background-color: #1D3B68;
+}
+
+.repair-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+.repair-table .placeholder .label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}
+
+.repair-table .virtual-flow {
+    -fx-background-color: #111C2D;
+}
+
+.repair-table .scroll-bar:vertical {
+    -fx-background-color: #111C2D;
+}
+
+.repair-table .scroll-bar .thumb {
+    -fx-background-color: #26364B;
+    -fx-background-radius: 10;
+}
+
+
+/* =========================================================
+   11. TABLE FOOTER
+========================================================= */
+
+.count-label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 11px;
+}
+
+
+/* =========================================================
+   12. PRIMARY BUTTON
+========================================================= */
+
+.primary-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+
+/* =========================================================
+   13. SECONDARY BUTTON
+========================================================= */
+
+.secondary-button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: #FFFFFF;
+}
+
+
+/* =========================================================
+   14. CLEAR FILTER BUTTON
+========================================================= */
+
+.clear-button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 16;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: #FFFFFF;
+}
+
+
+/* =========================================================
+   15. TOOLTIP
+========================================================= */
+
+.tooltip {
+    -fx-background-color: #172438;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 11px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 5;
+}
+
+
+/* =========================================================
+   16. FOCUS EFFECTS
+========================================================= */
+
+.button:focused {
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.25), 5, 0.2, 0, 0);
+}
+
+.text-field:focused {
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.15), 5, 0.2, 0, 0);
+}
